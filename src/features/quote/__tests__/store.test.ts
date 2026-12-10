@@ -90,6 +90,10 @@ describe('quote store and storage persistence', () => {
 
     store.getState().remove('amendoim-pimenta');
     expect(store.getState().items).toEqual([{ id: 'batata-vinagrete', qtd: 2 }]);
+
+    // Re-hydrating on route navigation must not wipe in-memory items when storage is blocked
+    store.getState().hydrate(new Set(['amendoim-pimenta', 'batata-vinagrete']));
+    expect(store.getState().items).toEqual([{ id: 'batata-vinagrete', qtd: 2 }]);
   });
 
   it('works in memory when window.localStorage getter throws', () => {
@@ -115,16 +119,17 @@ describe('quote store and storage persistence', () => {
 
   it('recovers safely from corrupted JSON or wrong storage version', () => {
     window.localStorage.setItem(QUOTE_STORAGE_KEY, '{corrupted-json');
-    const store = createQuoteStore();
-    store.getState().hydrate();
-    expect(store.getState().items).toEqual([]);
+    const corruptedStore = createQuoteStore();
+    corruptedStore.getState().hydrate();
+    expect(corruptedStore.getState().items).toEqual([]);
 
     window.localStorage.setItem(
       QUOTE_STORAGE_KEY,
       JSON.stringify({ version: 999, items: [{ id: 'amendoim-pimenta', qtd: 2 }] })
     );
-    store.getState().hydrate();
-    expect(store.getState().items).toEqual([]);
+    const wrongVersionStore = createQuoteStore();
+    wrongVersionStore.getState().hydrate();
+    expect(wrongVersionStore.getState().items).toEqual([]);
   });
 
   it('supports clear and undoClear while keeping catalog sanitization', () => {
