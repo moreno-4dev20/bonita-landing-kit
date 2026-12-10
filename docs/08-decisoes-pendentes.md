@@ -32,13 +32,13 @@
 
 ## Técnicas (decide: Pedro)
 
-| #   | Decisão                           | Padrão                      | Status |
-| --- | --------------------------------- | --------------------------- | ------ |
-| T1  | Hospedagem com funções serverless | Vercel/Netlify/Cloudflare   | Aberto |
-| T2  | Provedor de e-mail                | Resend (domínio verificado) | Aberto |
-| T3  | Anti-bot além do honeypot         | Só se houver abuso          | Aberto |
-| T4  | Ferramenta de medição             | Sem cookies de rastreamento | Aberto |
-| T5  | Estado da lista                   | Zustand                     | Aberto |
+| #   | Decisão                           | Padrão                      | Status     |
+| --- | --------------------------------- | --------------------------- | ---------- |
+| T1  | Hospedagem com funções serverless | Vercel/Netlify/Cloudflare   | Aberto     |
+| T2  | Provedor de e-mail                | Resend (domínio verificado) | Aberto     |
+| T3  | Anti-bot além do honeypot         | Só se houver abuso          | Aberto     |
+| T4  | Ferramenta de medição             | Sem cookies de rastreamento | Aberto     |
+| T5  | Estado da lista                   | Zustand                     | Confirmado |
 
 ## Suposições registradas pelo agente
 
@@ -50,3 +50,5 @@
 - `2026-12-10 · B06 · Quadro rápido (ProductQuickViewModal) usa foco inicial no botão fechar, trap de Tab/Shift+Tab, Esc e retorno de foco ao gatilho, sem exibir produtos relacionados dentro do modal (mantidos na página /produtos/[slug]) · Exibir relacionados também no modal · Mantém o modal enxuto no celular e incentiva navegação para a página completa`
 - `2026-12-10 · B06 · Rota /produtos/[slug] usa dynamicParams = false para retornar 404 em slugs inativos ou "confirmar" · Renderizar página de "produto indisponível" · Evita expor itens não confirmados em URLs públicas`
 - `2026-12-10 · B06 · Metadados Open Graph/Twitter de /produtos/[slug] usam /symbol.svg como fallback quando imagem === null e ainda dependem de metadataBase (a configurar em B12 com NEXT_PUBLIC_SITE_URL) · Omitir imagem OG quando null · Garante prévia válida até chegarem as fotos faltantes`
+- `2026-12-10 · B07 · Persistência da lista usa adaptador manual em localStorage ({ version: 1, items }) na chave bonita:lista:v1 em vez do middleware persist do Zustand · Usar zustand/middleware persist · Dá controle explícito de saneamento na carga, fallback em memória e sincronização entre abas`
+- `2026-12-10 · B07 · setQty(id, 0) remove o item da lista e add() em lista com 40 itens distintos ignora novos IDs (permitindo incrementar itens já presentes até 99) · Lançar erro ou manter item com qtd 1 · Evita estados inválidos e mantém UX previsível para B08`
