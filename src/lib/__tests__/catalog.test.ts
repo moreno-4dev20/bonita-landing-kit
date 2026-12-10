@@ -1,9 +1,15 @@
 import { describe, it, expect } from 'vitest';
 import {
+  clampQuantity,
   filterProducts,
+  formatAllergenLabel,
+  formatNutritionRows,
   formatPriceCents,
   getProductDisplayName,
+  getProductImagePublicPath,
+  getRelatedProducts,
   getVisibleBrandLabel,
+  normalizeProductImagePath,
   normalizeSearchText,
   resolveValidCategoryId,
 } from '@/lib/catalog';
@@ -135,6 +141,69 @@ describe('catalog helpers', () => {
 
   it('formats cents in BRL', () => {
     expect(formatPriceCents(9000)).toContain('90,00');
+  });
+
+  it('normalizes product image paths and provides fallback for null images', () => {
+    expect(normalizeProductImagePath('fotos/amendoim-pimenta.jpg')).toBe(
+      '/images/amendoim-pimenta.jpg'
+    );
+    expect(getProductImagePublicPath('fotos/batata-vinagrete.jpg')).toBe(
+      '/images/batata-vinagrete.jpg'
+    );
+    expect(getProductImagePublicPath(null)).toBe('/symbol.svg');
+  });
+
+  it('returns related active products in the same category excluding current product', () => {
+    const products: Product[] = [
+      makeProduct({ id: 'a1', categoria: 'amendoim', ordem: 1 }),
+      makeProduct({ id: 'a2', categoria: 'amendoim', ordem: 2 }),
+      makeProduct({ id: 'a3', categoria: 'amendoim', ordem: 3 }),
+      makeProduct({ id: 'a4', categoria: 'amendoim', ordem: 4 }),
+      makeProduct({ id: 'a5', categoria: 'amendoim', ordem: 5 }),
+      makeProduct({ id: 'a6', categoria: 'amendoim', status: 'confirmar', ordem: 6 }),
+      makeProduct({ id: 'c1', categoria: 'conservas', ordem: 9 }),
+    ];
+
+    const related = getRelatedProducts(products, products[0], 3);
+    expect(related.map((p) => p.id)).toEqual(['a2', 'a3', 'a4']);
+  });
+
+  it('clamps item quantity between 1 and 99', () => {
+    expect(clampQuantity(0)).toBe(1);
+    expect(clampQuantity(-5)).toBe(1);
+    expect(clampQuantity(Number.NaN)).toBe(1);
+    expect(clampQuantity(4.8)).toBe(4);
+    expect(clampQuantity(150)).toBe(99);
+  });
+
+  it('formats allergen labels and nutrition rows in pt-BR', () => {
+    expect(formatAllergenLabel('amendoim')).toBe('Amendoim');
+    expect(formatAllergenLabel('trigo/glúten')).toBe('Trigo (contém glúten)');
+    expect(formatAllergenLabel('ovo')).toBe('Ovos');
+
+    const rows = formatNutritionRows({
+      fonte: 'rótulo 18x9',
+      porcao: '25 g',
+      porcoes_por_embalagem: 200,
+      por_100g: { valor_energetico_kcal: 521, acucares_totais_g: 9.7 },
+      por_porcao: { valor_energetico_kcal: 130, acucares_totais_g: 2.4 },
+      selo_frontal: 'ALTO EM GORDURA SATURADA',
+    });
+
+    expect(rows).toEqual([
+      {
+        key: 'valor_energetico_kcal',
+        label: 'Valor energético',
+        per100g: '521 kcal',
+        perPortion: '130 kcal',
+      },
+      {
+        key: 'acucares_totais_g',
+        label: 'Açúcares totais',
+        per100g: '9,7 g',
+        perPortion: '2,4 g',
+      },
+    ]);
   });
 });
 

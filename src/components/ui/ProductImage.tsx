@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { normalizeProductImagePath } from '@/lib/catalog';
 import { Symbol } from './Symbol';
 
 interface ProductImageProps {
@@ -23,12 +24,10 @@ export function ProductImage({
     );
   }
 
-  const normalizedSrc = src.replace(/^fotos\//, '');
-
   return (
     <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-bonita-cream-100">
       <Image
-        src={`/images/${normalizedSrc}`}
+        src={normalizeProductImagePath(src)}
         alt={alt}
         fill
         priority={priority}
