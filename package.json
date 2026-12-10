@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "pnpm products:check && next build",
+    "build": "pnpm images:optimize && pnpm products:check && next build",
     "start": "next start",
     "lint": "eslint . --max-warnings 0 && prettier --check .",
     "lint:fix": "eslint . --fix && prettier --write .",
@@ -13,7 +13,8 @@
     "test": "vitest",
     "test:ui": "vitest --ui",
     "test:e2e": "playwright test",
-    "products:check": "tsx scripts/products-check.ts"
+    "products:check": "tsx scripts/products-check.ts",
+    "images:optimize": "tsx scripts/optimize-images.ts"
   },
   "dependencies": {
     "next": "15.1.0",
