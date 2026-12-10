@@ -1,0 +1,44 @@
+/* Bonita Alimentos — design tokens (fonte da verdade). Mapear para o Tailwind/tema do projeto. */
+:root {
+  /* Marca — extraídas do manual do logo (PDF vetorial) */
+  --bonita-green-700: #427802;   /* verde da marca (texto "BONITA", folha escura) */
+  --bonita-green-300: #99CC66;   /* verde-claro (calota da pimenta) */
+  --bonita-red-600:   #F3040A;   /* vermelho da marca (somente gráficos e fundos com texto grande branco) */
+  --bonita-gray-700:  #4D4D4D;   /* "alimentos" */
+  --bonita-gray-500:  #666666;
+
+  /* Derivadas — criadas para acessibilidade e hierarquia (aprovar com o cliente) */
+  --bonita-green-900: #1F3D00;   /* títulos e fundos escuros */
+  --bonita-green-100: #EAF4DC;   /* fundos suaves */
+  --bonita-red-700:   #C40008;   /* botões e textos vermelhos sobre claro */
+  --bonita-cream-100: #FAF0E6;   /* fundo dos rótulos */
+  --bonita-ink:       #1B1B1B;   /* texto principal */
+  --bonita-white:     #FFFFFF;
+
+  /* Decorativas (amostradas do catálogo/parede da loja) — NÃO usar para texto */
+  --bonita-orange-500: #F0783C;
+  --bonita-teal-500:   #0F9B72;
+
+  /* Tipografia */
+  --font-heading: "Alegreya Sans", system-ui, sans-serif;  /* mesma família do logotipo (ExtraBold) */
+  --font-body:    "Nunito", system-ui, sans-serif;         /* alternativa livre à Linotte, usada no manual */
+
+  /* Forma e espaço */
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --space-section: clamp(3rem, 8vw, 6rem);
+  --tap-min: 44px;  /* alvo de toque mínimo */
+}
+
+/* Dark mode overrides (opcional, pode ser expandido) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bonita-ink: #FFFFFF;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="dark"] {
+    --bonita-ink: #1B1B1B;
+  }
+}
