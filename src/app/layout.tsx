@@ -1,5 +1,9 @@
 import type { Metadata } from 'next';
 import { Alegreya_Sans, Nunito } from 'next/font/google';
+import { QuoteDrawer } from '@/components/quote/QuoteDrawer';
+import { toQuoteCatalogProducts } from '@/features/quote/list';
+import { QuoteProvider } from '@/features/quote/QuoteProvider';
+import { getActiveProducts, getCategories } from '@/lib/products';
 import '../styles/globals.css';
 
 const alegreya = Alegreya_Sans({
@@ -31,10 +35,22 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }): JSX.Element {
+export default async function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}): Promise<JSX.Element> {
+  const [products, categories] = await Promise.all([getActiveProducts(), getCategories()]);
+  const catalogProducts = toQuoteCatalogProducts(products);
+
   return (
     <html lang="pt-BR" className={`${alegreya.variable} ${nunito.variable}`}>
-      <body>{children}</body>
+      <body>
+        <QuoteProvider products={catalogProducts} categories={categories}>
+          {children}
+          <QuoteDrawer />
+        </QuoteProvider>
+      </body>
     </html>
   );
 }

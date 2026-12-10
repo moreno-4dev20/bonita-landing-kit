@@ -86,7 +86,7 @@ export default async function ProductPage({ params }: ProductPageProps): Promise
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-bonita-white">
+      <main id="conteudo-principal" className="min-h-screen bg-bonita-white">
         <div className="container mx-auto px-4 py-8 md:py-12">
           <nav aria-label="Navegação estrutural" className="mb-8">
             <ol className="flex flex-wrap items-center gap-2 text-sm text-bonita-gray-700">

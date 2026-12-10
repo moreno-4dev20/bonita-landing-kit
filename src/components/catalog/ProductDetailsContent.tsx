@@ -14,6 +14,8 @@ import {
   MIN_ITEM_QUANTITY,
 } from '@/lib/catalog';
 import { ProductImage } from '@/components/ui/ProductImage';
+import { selectItemQty } from '@/features/quote/list';
+import { useOptionalQuoteUI, useQuoteStoreSelector } from '@/features/quote/QuoteProvider';
 import { ProductNutritionTable } from './ProductNutritionTable';
 
 interface ProductDetailsContentProps {
@@ -37,6 +39,9 @@ export function ProductDetailsContent({
 }: ProductDetailsContentProps): JSX.Element {
   const [quantity, setQuantity] = useState<number>(MIN_ITEM_QUANTITY);
   const [quantityInput, setQuantityInput] = useState<string>(String(MIN_ITEM_QUANTITY));
+  const quoteUI = useOptionalQuoteUI();
+  const storeQty = useQuoteStoreSelector((state) => selectItemQty(state.items, product.id));
+  const itemQtyInList = quoteUI && !onAddToCart ? storeQty : 0;
 
   const displayName = getProductDisplayName(product);
   const brandLabel = getVisibleBrandLabel(product.marca);
@@ -167,12 +172,34 @@ export function ProductDetailsContent({
 
               <button
                 type="button"
-                onClick={() => onAddToCart?.(product, clampQuantity(Number(quantityInput)))}
+                onClick={() => {
+                  const nextQty = clampQuantity(Number(quantityInput));
+                  if (onAddToCart) {
+                    onAddToCart(product, nextQty);
+                    return;
+                  }
+                  quoteUI?.addProductToQuote(product, nextQty);
+                }}
                 className="min-h-tap flex-1 rounded-pill bg-bonita-green-700 px-6 py-3 text-base font-semibold text-bonita-white transition-colors hover:bg-bonita-green-900 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-bonita-green-900 focus-visible:ring-offset-2 active:scale-95"
               >
                 Adicionar à lista
               </button>
             </div>
+
+            {itemQtyInList > 0 && quoteUI && (
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-card bg-bonita-green-100 px-4 py-3">
+                <p className="text-sm font-semibold text-bonita-green-900">
+                  Na sua lista: {itemQtyInList} {itemQtyInList === 1 ? 'unidade' : 'unidades'}
+                </p>
+                <button
+                  type="button"
+                  onClick={(event) => quoteUI.openDrawer(event.currentTarget)}
+                  className="inline-flex min-h-tap items-center rounded-pill bg-bonita-white px-4 py-2 text-sm font-semibold text-bonita-green-900 ring-1 ring-bonita-green-700 transition-colors hover:bg-bonita-cream-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-bonita-green-900"
+                >
+                  Ver lista
+                </button>
+              </div>
+            )}
 
             {footerSlot}
           </div>

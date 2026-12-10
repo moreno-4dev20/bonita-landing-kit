@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function BrandTestPage(): JSX.Element {
   return (
-    <main className="min-h-screen bg-bonita-white p-8">
+    <main id="conteudo-principal" className="min-h-screen bg-bonita-white p-8">
       <div className="container mx-auto max-w-4xl space-y-12">
         {/* Cabeçalho */}
         <div>

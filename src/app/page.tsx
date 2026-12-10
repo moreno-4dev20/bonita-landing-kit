@@ -9,7 +9,7 @@ export default function Home(): JSX.Element {
   return (
     <>
       <Header />
-      <main>
+      <main id="conteudo-principal">
         <Hero />
         <Categories />
         <HowToOrder />

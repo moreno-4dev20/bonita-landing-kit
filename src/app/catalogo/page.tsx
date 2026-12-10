@@ -27,7 +27,7 @@ export default async function CatalogPage(): Promise<JSX.Element> {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-bonita-white">
+      <main id="conteudo-principal" className="min-h-screen bg-bonita-white">
         <div className="container mx-auto px-4 py-12 md:py-16">
           <div className="mb-10">
             <h1 className="mb-3 text-4xl font-bold text-bonita-green-900">Catálogo</h1>
