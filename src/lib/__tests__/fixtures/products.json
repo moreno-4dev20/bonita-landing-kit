@@ -1,0 +1,105 @@
+{
+  "_meta": {
+    "marca": "Bonita Alimentos (Pimenta Bonita)",
+    "contato": {
+      "whatsapp_e164": "5571986125301",
+      "whatsapp_exibicao": "(71) 98612-5301",
+      "responsavel": "Neto",
+      "instagram": "@pimentabonita.oficial",
+      "instagram_url": "https://instagram.com/pimentabonita.oficial"
+    },
+    "cnpj": "37.946.003/0001-22",
+    "fonte_precos": "test",
+    "fonte_fotos": "test",
+    "observacao": null,
+    "categorias": [
+      {
+        "id": "amendoim",
+        "nome": "Amendoim crocante",
+        "ordem": 1
+      },
+      {
+        "id": "conservas",
+        "nome": "Conservas a vinagrete",
+        "ordem": 2
+      }
+    ]
+  },
+  "produtos": [
+    {
+      "id": "amendoim-pimenta",
+      "slug": "amendoim-pimenta",
+      "nome": "Amendoim crocante — Pimenta",
+      "categoria": "amendoim",
+      "marca": "Bonita",
+      "sabor": "Pimenta",
+      "descricao_curta": null,
+      "unidade_venda": "pote",
+      "quantidade_texto": "2,1 kg",
+      "peso_liquido_g": 2100,
+      "peso_drenado_g": null,
+      "unidades": null,
+      "preco_centavos": 9000,
+      "exibir_preco": false,
+      "imagem": null,
+      "destaque": true,
+      "status": "ativo",
+      "ingredientes": "Amendoim, farinha de trigo, água, amido de milho modificado, açúcar, dextrina, sal, gordura vegetal, glutamato monossódico, fécula de mandioca e corante artificial amarelo tartrazina.",
+      "alergicos": ["trigo/glúten", "corante tartrazina", "glutamato monossódico"],
+      "informacao_nutricional": null,
+      "conservacao": null,
+      "observacoes_internas": "Teste",
+      "ordem": 1
+    },
+    {
+      "id": "batata-vinagrete",
+      "slug": "batata-vinagrete",
+      "nome": "Batata a vinagrete",
+      "categoria": "conservas",
+      "marca": "Bonita",
+      "sabor": null,
+      "descricao_curta": null,
+      "unidade_venda": "balde",
+      "quantidade_texto": "3,8 kg líquido · 3,1 kg drenado",
+      "peso_liquido_g": 3800,
+      "peso_drenado_g": 3100,
+      "unidades": null,
+      "preco_centavos": 8000,
+      "exibir_preco": false,
+      "imagem": null,
+      "destaque": true,
+      "status": "ativo",
+      "ingredientes": "Batata, cebola, flocos de alho, pimentão doce, cominho, pimenta do reino branca, pimenta calabresa, coentro, tomate seco, salsa, azeite de oliva, vinagre, água e sal.",
+      "alergicos": null,
+      "informacao_nutricional": null,
+      "conservacao": null,
+      "observacoes_internas": null,
+      "ordem": 1
+    },
+    {
+      "id": "biribiri-conserva",
+      "slug": "biribiri-conserva",
+      "nome": "Biribiri em conserva",
+      "categoria": "conservas",
+      "marca": "Bonita",
+      "sabor": null,
+      "descricao_curta": null,
+      "unidade_venda": null,
+      "quantidade_texto": null,
+      "peso_liquido_g": null,
+      "peso_drenado_g": null,
+      "unidades": null,
+      "preco_centavos": null,
+      "exibir_preco": false,
+      "imagem": null,
+      "destaque": false,
+      "status": "confirmar",
+      "ingredientes": null,
+      "alergicos": null,
+      "informacao_nutricional": null,
+      "conservacao": null,
+      "observacoes_internas": "A confirmar",
+      "ordem": 2
+    }
+  ]
+}
