@@ -44,4 +44,6 @@
 
 > Formato: `AAAA-MM-DD · Tarefa · Suposição · Alternativa · Impacto`
 
-_(vazio)_
+- `2026-12-10 · B05 · Produtos com marca "confirmar" (porções 280 g) não exibem etiqueta de marca na UI até confirmação · Exibir "[CONFIRMAR]" na tela · Evita expor texto interno ao cliente; fácil de ajustar em src/lib/catalog.ts`
+- `2026-12-10 · B05 · Catálogo completo servido na rota estática /catalogo com filtro ?categoria= no cliente, mantendo a landing (/) com cartões de categoria · Embutir o catálogo inteiro na landing (/) · Mantém SSG e carregamento leve; pode ser embutido na landing depois se desejado`
+- `2026-12-10 · B05 · Botão "Adicionar à lista" no cartão aceita callback opcional (sem ação até B07/B08) · Desabilitar o botão até B07 · Mantém layout e acessibilidade prontos para conectar ao estado da lista em B07/B08`
