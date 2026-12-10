@@ -4,15 +4,15 @@
 
 ## Bloqueantes para publicar
 
-| #   | Pergunta                                                                           | Padrão adotado                  | Status |
-| --- | ---------------------------------------------------------------------------------- | ------------------------------- | ------ |
-| D1  | **Exibir preços** no site?                                                         | Não exibir (fluxo de orçamento) | Aberto |
-| D2  | **E-mail que receberá os orçamentos** e domínio do remetente                       | `QUOTE_TO_EMAIL` a definir      | Aberto |
-| D3  | **Linguiça e salsicha são Jumirim:** é revenda? Podemos exibir a marca?            | Exibir "Marca Jumirim"          | Aberto |
-| D4  | **Alergênicos** de cada produto (amendoim, trigo/glúten e outros)                  | Não exibir até confirmar        | Aberto |
-| D5  | **Ingredientes das conservas:** o rótulo não cita o item principal. Texto correto? | Exibir só após correção         | Aberto |
-| D6  | **Peso do amendoim:** 2,1 kg (tabela) × 200 porções de 25 g (≈ 5 kg, rótulo)       | Usar 2,1 kg da tabela           | Aberto |
-| D7  | **Alegações:** "Qualidade garantida", "100% natural", "100% crocante"              | Não usar                        | Aberto |
+| #   | Pergunta                                                                           | Padrão adotado                                                    | Status                               |
+| --- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------ |
+| D1  | **Exibir preços** no site?                                                         | Não exibir (fluxo de orçamento)                                   | Aberto                               |
+| D2  | **E-mail que receberá os orçamentos** e domínio do remetente                       | `pedroniella@gmail.com` (domínio remetente a definir)             | Parcial (e-mail definido)            |
+| D3  | **Linguiça e salsicha são Jumirim:** é revenda? Podemos exibir a marca?            | Exibir "Marca Jumirim" (revenda autorizada, incl. 280 g)          | Confirmado                           |
+| D4  | **Alergênicos** de cada produto (amendoim, trigo/glúten e outros)                  | Exibir comprovados (amendoim/trigo/ovo); omitir demais até rótulo | Parcial (confirmar traços/petiscos)  |
+| D5  | **Ingredientes das conservas:** o rótulo não cita o item principal. Texto correto? | Item principal prefixado nos 5 itens de conserva                  | Confirmado (revisar rótulo impresso) |
+| D6  | **Peso do amendoim:** 2,1 kg (tabela) × 200 porções de 25 g (≈ 5 kg, rótulo)       | Usar 2,1 kg da tabela                                             | Confirmado                           |
+| D7  | **Alegações:** "Qualidade garantida", "100% natural", "100% crocante"              | Usar "Qualidade"; sem "100% natural" no amendoim                  | Confirmado                           |
 
 ## Importantes
 
@@ -47,3 +47,6 @@
 - `2026-12-10 · B05 · Produtos com marca "confirmar" (porções 280 g) não exibem etiqueta de marca na UI até confirmação · Exibir "[CONFIRMAR]" na tela · Evita expor texto interno ao cliente; fácil de ajustar em src/lib/catalog.ts`
 - `2026-12-10 · B05 · Catálogo completo servido na rota estática /catalogo com filtro ?categoria= no cliente, mantendo a landing (/) com cartões de categoria · Embutir o catálogo inteiro na landing (/) · Mantém SSG e carregamento leve; pode ser embutido na landing depois se desejado`
 - `2026-12-10 · B05 · Botão "Adicionar à lista" no cartão aceita callback opcional (sem ação até B07/B08) · Desabilitar o botão até B07 · Mantém layout e acessibilidade prontos para conectar ao estado da lista em B07/B08`
+- `2026-12-10 · B06 · Quadro rápido (ProductQuickViewModal) usa foco inicial no botão fechar, trap de Tab/Shift+Tab, Esc e retorno de foco ao gatilho, sem exibir produtos relacionados dentro do modal (mantidos na página /produtos/[slug]) · Exibir relacionados também no modal · Mantém o modal enxuto no celular e incentiva navegação para a página completa`
+- `2026-12-10 · B06 · Rota /produtos/[slug] usa dynamicParams = false para retornar 404 em slugs inativos ou "confirmar" · Renderizar página de "produto indisponível" · Evita expor itens não confirmados em URLs públicas`
+- `2026-12-10 · B06 · Metadados Open Graph/Twitter de /produtos/[slug] usam /symbol.svg como fallback quando imagem === null e ainda dependem de metadataBase (a configurar em B12 com NEXT_PUBLIC_SITE_URL) · Omitir imagem OG quando null · Garante prévia válida até chegarem as fotos faltantes`

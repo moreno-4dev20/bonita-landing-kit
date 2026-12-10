@@ -13,7 +13,7 @@
 
 - [ ] **B04 Layout e landing.** Cabeçalho, hero, categorias, destaques, "como pedir", sobre, contato, rodapé (`docs/05`). Textos em `src/content/landing.ts`. _Aceite:_ responsiva (360, 390, 768, 1280 px); sem conteúdo inventado; marcadores `[CONFIRMAR]` nos pendentes.
 - [x] **B05 Catálogo.** Busca, filtro por categoria, grade, cartão de produto, estados (vazio, sem resultados). _Aceite:_ só produtos `ativo`; ordem por `ordem`; marca Jumirim visível; teclado e leitor de tela ok.
-- [ ] **B06 Detalhes do produto.** `/produtos/[slug]` (SSG) + quadro rápido; ingredientes e informação nutricional só quando existirem; produtos relacionados. _Aceite:_ `generateStaticParams` cobre os ativos; metadados por produto.
+- [x] **B06 Detalhes do produto.** `/produtos/[slug]` (SSG) + quadro rápido; ingredientes e informação nutricional só quando existirem; produtos relacionados. _Aceite:_ `generateStaticParams` cobre os ativos; metadados por produto.
 
 ## Orçamento
 
