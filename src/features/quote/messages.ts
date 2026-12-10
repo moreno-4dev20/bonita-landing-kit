@@ -41,6 +41,21 @@ export interface BuildEmailOptions {
   readonly isCustomerCopy?: boolean;
 }
 
+interface PreparedEmailFields {
+  readonly ref: string;
+  readonly formattedDate: string;
+  readonly nome: string;
+  readonly cidade: string;
+  readonly formattedPhone: string;
+  readonly replyUrl: string | null;
+  readonly customerType: string;
+  readonly customerEmail: string;
+  readonly notes: string;
+  readonly safeOrigin: string | null;
+  readonly introText: string;
+  readonly subject: string;
+}
+
 export function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -68,18 +83,16 @@ function formatCompactMeasure(measure: string | null): string | null {
   return measure.replace(/\blíquido\b/gi, 'líq.').replace(/\bdrenado\b/gi, 'dren.');
 }
 
-function getExternalBrandSuffix(marca: string): string {
-  if (marca === OWN_BRAND || marca === UNCONFIRMED_BRAND) {
-    return '';
-  }
-  return ` — marca ${marca}`;
-}
-
 function getExternalBrandName(marca: string): string | null {
   if (marca === OWN_BRAND || marca === UNCONFIRMED_BRAND) {
     return null;
   }
   return marca;
+}
+
+function getExternalBrandSuffix(marca: string): string {
+  const externalBrand = getExternalBrandName(marca);
+  return externalBrand ? ` — marca ${externalBrand}` : '';
 }
 
 function formatWhatsAppItemLine(item: QuoteOrderItem): string {
@@ -205,7 +218,12 @@ function truncateToMaxLength(
     return withNotice;
   }
 
-  return withNotice.slice(0, WHATSAPP_MAX_LENGTH - 1).trimEnd() + '…';
+  const minimalMessage = assembleWhatsAppMessage(headerLines, [splitNotice], [], itemCount);
+  if (minimalMessage.length <= WHATSAPP_MAX_LENGTH) {
+    return minimalMessage;
+  }
+
+  return minimalMessage.slice(0, WHATSAPP_MAX_LENGTH - 1).trimEnd() + '…';
 }
 
 export function buildWhatsAppText(order: QuoteOrder): string {
@@ -251,7 +269,7 @@ export function buildMailtoFallbackUrl(
   toEmail: string,
   email: Pick<BuiltEmail, 'subject' | 'text'>
 ): string {
-  const cleanEmail = sanitizeSingleLine(toEmail);
+  const cleanEmail = sanitizeSingleLine(toEmail).replace(/[?&#\s]/g, '');
   const params = new URLSearchParams({
     subject: email.subject,
     body: email.text,
@@ -290,88 +308,89 @@ function buildCustomerWhatsAppReplyUrl(rawPhone: string): string | null {
   return `https://wa.me/55${digits}`;
 }
 
-function buildEmailSubject(order: QuoteOrder, isCustomerCopy: boolean): string {
-  const ref = sanitizeSingleLine(order.ref);
-  const nome = sanitizeSingleLine(order.nome);
-  const cidade = sanitizeSingleLine(order.cidade);
-
-  if (isCustomerCopy) {
-    return `Cópia do orçamento ${ref} — Bonita Alimentos`;
+function sanitizeSingleEmailAddress(rawEmail?: string): string {
+  if (!rawEmail) {
+    return '';
   }
-
-  return `Orçamento ${ref} — ${nome} (${cidade})`;
+  const cleaned = sanitizeSingleLine(rawEmail);
+  if (!cleaned || /[\s,;<>]/.test(cleaned) || !cleaned.includes('@')) {
+    return '';
+  }
+  return cleaned;
 }
 
-function buildEmailText(order: QuoteOrder, isCustomerCopy: boolean, formattedDate: string): string {
+function prepareEmailFields(order: QuoteOrder, isCustomerCopy: boolean): PreparedEmailFields {
   const ref = sanitizeSingleLine(order.ref);
   const nome = sanitizeSingleLine(order.nome);
   const cidade = sanitizeSingleLine(order.cidade);
   const phoneDigits = normalizeBrazilianPhone(order.whatsapp);
-  const formattedPhone = formatBrazilianPhone(phoneDigits);
-  const replyUrl = buildCustomerWhatsAppReplyUrl(order.whatsapp);
-  const customerType = order.tipoCliente ? sanitizeSingleLine(order.tipoCliente) : '';
-  const customerEmail = order.email ? sanitizeSingleLine(order.email) : '';
-  const notes = order.observacoes ? sanitizeMultiline(order.observacoes) : '';
-  const safeOrigin = getSafeHttpUrl(order.originUrl);
 
-  const lines: string[] = [];
+  return {
+    ref,
+    formattedDate: formatOrderDateTime(order.createdAt ?? new Date()),
+    nome,
+    cidade,
+    formattedPhone: formatBrazilianPhone(phoneDigits),
+    replyUrl: buildCustomerWhatsAppReplyUrl(order.whatsapp),
+    customerType: order.tipoCliente ? sanitizeSingleLine(order.tipoCliente) : '',
+    customerEmail: sanitizeSingleEmailAddress(order.email),
+    notes: order.observacoes ? sanitizeMultiline(order.observacoes) : '',
+    safeOrigin: getSafeHttpUrl(order.originUrl),
+    introText: isCustomerCopy
+      ? 'Recebemos seu pedido de orçamento. Responderemos pelo WhatsApp.'
+      : 'Novo pedido de orçamento recebido pelo site da Bonita Alimentos.',
+    subject: isCustomerCopy
+      ? `Cópia do orçamento ${ref} — Bonita Alimentos`
+      : `Orçamento ${ref} — ${nome} (${cidade})`,
+  };
+}
 
-  if (isCustomerCopy) {
-    lines.push('Recebemos seu pedido de orçamento. Responderemos pelo WhatsApp.', '');
-  } else {
-    lines.push('Novo pedido de orçamento recebido pelo site da Bonita Alimentos.', '');
+function buildEmailText(fields: PreparedEmailFields, items: readonly QuoteOrderItem[]): string {
+  const lines: string[] = [
+    fields.introText,
+    '',
+    `Referência: ${fields.ref}`,
+    `Data/hora: ${fields.formattedDate}`,
+    `Nome: ${fields.nome}`,
+    `WhatsApp: ${fields.formattedPhone}${fields.replyUrl ? ` (${fields.replyUrl})` : ''}`,
+    `Cidade/bairro: ${fields.cidade}`,
+  ];
+
+  if (fields.customerType) {
+    lines.push(`Tipo de cliente: ${fields.customerType}`);
+  }
+  if (fields.customerEmail) {
+    lines.push(`E-mail: ${fields.customerEmail}`);
+  }
+  if (fields.safeOrigin) {
+    lines.push(`Origem: ${fields.safeOrigin}`);
   }
 
-  lines.push(`Referência: ${ref}`);
-  lines.push(`Data/hora: ${formattedDate}`);
-  lines.push(`Nome: ${nome}`);
-  lines.push(`WhatsApp: ${formattedPhone}${replyUrl ? ` (${replyUrl})` : ''}`);
-  lines.push(`Cidade/bairro: ${cidade}`);
-
-  if (customerType) {
-    lines.push(`Tipo de cliente: ${customerType}`);
-  }
-  if (customerEmail) {
-    lines.push(`E-mail: ${customerEmail}`);
-  }
-  if (safeOrigin) {
-    lines.push(`Origem: ${safeOrigin}`);
-  }
-
-  lines.push('', `Itens (${order.items.length}):`);
-  for (const item of order.items) {
+  lines.push('', `Itens (${items.length}):`);
+  for (const item of items) {
     const displayName = getProductDisplayName(item.product);
     const brandPart = getExternalBrandSuffix(item.product.marca);
     const measurePart = item.product.quantidade_texto ? ` (${item.product.quantidade_texto})` : '';
     lines.push(`- ${item.qtd}× ${displayName}${measurePart}${brandPart}`);
   }
 
-  if (notes) {
-    lines.push('', `Observações: ${notes}`);
+  if (fields.notes) {
+    lines.push('', `Observações: ${fields.notes}`);
   }
 
   return lines.join('\n');
 }
 
-function buildEmailHtml(order: QuoteOrder, isCustomerCopy: boolean, formattedDate: string): string {
-  const ref = escapeHtml(sanitizeSingleLine(order.ref));
-  const nome = escapeHtml(sanitizeSingleLine(order.nome));
-  const cidade = escapeHtml(sanitizeSingleLine(order.cidade));
-  const phoneDigits = normalizeBrazilianPhone(order.whatsapp);
-  const formattedPhone = escapeHtml(formatBrazilianPhone(phoneDigits));
-  const replyUrl = buildCustomerWhatsAppReplyUrl(order.whatsapp);
-  const customerType = order.tipoCliente ? escapeHtml(sanitizeSingleLine(order.tipoCliente)) : '';
-  const customerEmail = order.email ? escapeHtml(sanitizeSingleLine(order.email)) : '';
-  const notes = order.observacoes
-    ? escapeHtml(sanitizeMultiline(order.observacoes)).replace(/\n/g, '<br />')
-    : '';
-  const safeOrigin = getSafeHttpUrl(order.originUrl);
+function buildEmailHtml(fields: PreparedEmailFields, items: readonly QuoteOrderItem[]): string {
+  const ref = escapeHtml(fields.ref);
+  const nome = escapeHtml(fields.nome);
+  const cidade = escapeHtml(fields.cidade);
+  const formattedPhone = escapeHtml(fields.formattedPhone);
+  const customerType = fields.customerType ? escapeHtml(fields.customerType) : '';
+  const customerEmail = fields.customerEmail ? escapeHtml(fields.customerEmail) : '';
+  const notes = fields.notes ? escapeHtml(fields.notes).replace(/\n/g, '<br />') : '';
 
-  const introText = isCustomerCopy
-    ? 'Recebemos seu pedido de orçamento. Responderemos pelo WhatsApp.'
-    : 'Novo pedido de orçamento recebido pelo site da Bonita Alimentos.';
-
-  const itemRows = order.items
+  const itemRows = items
     .map((item) => {
       const displayName = escapeHtml(getProductDisplayName(item.product));
       const externalBrand = getExternalBrandName(item.product.marca);
@@ -388,8 +407,8 @@ function buildEmailHtml(order: QuoteOrder, isCustomerCopy: boolean, formattedDat
     })
     .join('');
 
-  const whatsappHtml = replyUrl
-    ? `<a href="${escapeHtml(replyUrl)}" style="color:#427802;font-weight:700;">${formattedPhone}</a>`
+  const whatsappHtml = fields.replyUrl
+    ? `<a href="${escapeHtml(fields.replyUrl)}" style="color:#427802;font-weight:700;">${formattedPhone}</a>`
     : formattedPhone;
 
   return `<!doctype html>
@@ -397,22 +416,22 @@ function buildEmailHtml(order: QuoteOrder, isCustomerCopy: boolean, formattedDat
   <body style="margin:0;padding:24px;background-color:#FAF0E6;color:#1B1B1B;font-family:Arial,sans-serif;line-height:1.5;">
     <div style="max-width:640px;margin:0 auto;background-color:#FFFFFF;border:1px solid #EAF4DC;border-radius:12px;padding:24px;">
       <h1 style="margin:0 0 8px;font-size:20px;color:#1F3D00;">Pedido de orçamento ${ref}</h1>
-      <p style="margin:0 0 20px;color:#4D4D4D;">${escapeHtml(introText)}</p>
+      <p style="margin:0 0 20px;color:#4D4D4D;">${escapeHtml(fields.introText)}</p>
 
       <table style="width:100%;border-collapse:collapse;margin-bottom:20px;font-size:14px;">
         <tbody>
           <tr><td style="padding:4px 0;font-weight:700;width:140px;">Referência:</td><td>${ref}</td></tr>
-          <tr><td style="padding:4px 0;font-weight:700;">Data/hora:</td><td>${escapeHtml(formattedDate)}</td></tr>
+          <tr><td style="padding:4px 0;font-weight:700;">Data/hora:</td><td>${escapeHtml(fields.formattedDate)}</td></tr>
           <tr><td style="padding:4px 0;font-weight:700;">Nome:</td><td>${nome}</td></tr>
           <tr><td style="padding:4px 0;font-weight:700;">WhatsApp:</td><td>${whatsappHtml}</td></tr>
           <tr><td style="padding:4px 0;font-weight:700;">Cidade/bairro:</td><td>${cidade}</td></tr>
           ${customerType ? `<tr><td style="padding:4px 0;font-weight:700;">Tipo de cliente:</td><td>${customerType}</td></tr>` : ''}
           ${customerEmail ? `<tr><td style="padding:4px 0;font-weight:700;">E-mail:</td><td>${customerEmail}</td></tr>` : ''}
-          ${safeOrigin ? `<tr><td style="padding:4px 0;font-weight:700;">Origem:</td><td><a href="${escapeHtml(safeOrigin)}" style="color:#427802;">${escapeHtml(safeOrigin)}</a></td></tr>` : ''}
+          ${fields.safeOrigin ? `<tr><td style="padding:4px 0;font-weight:700;">Origem:</td><td><a href="${escapeHtml(fields.safeOrigin)}" style="color:#427802;">${escapeHtml(fields.safeOrigin)}</a></td></tr>` : ''}
         </tbody>
       </table>
 
-      <h2 style="margin:0 0 10px;font-size:16px;color:#1F3D00;">Itens (${order.items.length})</h2>
+      <h2 style="margin:0 0 10px;font-size:16px;color:#1F3D00;">Itens (${items.length})</h2>
       <table style="width:100%;border-collapse:collapse;font-size:14px;margin-bottom:20px;">
         <thead>
           <tr style="background-color:#EAF4DC;color:#1F3D00;text-align:left;">
@@ -440,13 +459,12 @@ function buildEmailHtml(order: QuoteOrder, isCustomerCopy: boolean, formattedDat
 
 export function buildEmail(order: QuoteOrder, options: BuildEmailOptions = {}): BuiltEmail {
   const isCustomerCopy = options.isCustomerCopy ?? false;
-  const formattedDate = formatOrderDateTime(order.createdAt ?? new Date());
-  const cleanReplyTo = order.email ? sanitizeSingleLine(order.email) : '';
+  const fields = prepareEmailFields(order, isCustomerCopy);
 
   return {
-    subject: buildEmailSubject(order, isCustomerCopy),
-    text: buildEmailText(order, isCustomerCopy, formattedDate),
-    html: buildEmailHtml(order, isCustomerCopy, formattedDate),
-    ...(cleanReplyTo && !isCustomerCopy ? { replyTo: cleanReplyTo } : {}),
+    subject: fields.subject,
+    text: buildEmailText(fields, order.items),
+    html: buildEmailHtml(fields, order.items),
+    ...(fields.customerEmail && !isCustomerCopy ? { replyTo: fields.customerEmail } : {}),
   };
 }

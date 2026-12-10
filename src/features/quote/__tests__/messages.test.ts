@@ -226,4 +226,18 @@ describe('quote messages builders', () => {
   it('escapes all HTML special characters', () => {
     expect(escapeHtml(`&<>"'`)).toBe('&amp;&lt;&gt;&quot;&#39;');
   });
+
+  it('drops malformed replyTo addresses and strips query delimiters from mailto recipient', () => {
+    const email = buildEmail({
+      ...BASE_ORDER,
+      email: 'maria@exemplo.com, evil@attacker.com',
+    });
+    expect(email.replyTo).toBeUndefined();
+
+    const mailto = buildMailtoFallbackUrl('pedroniella@gmail.com?bcc=evil@x.com', {
+      subject: 'Teste',
+      text: 'Corpo',
+    });
+    expect(mailto.startsWith('mailto:pedroniella@gmail.combcc=evil@x.com?')).toBe(true);
+  });
 });
