@@ -142,6 +142,39 @@ export function selectItemQty(items: readonly QuoteItem[], id: string): number {
   return items.find((item) => item.id === id)?.qtd ?? 0;
 }
 
+export interface QuoteCatalogProduct {
+  readonly id: string;
+  readonly slug: string;
+  readonly nome: string;
+  readonly sabor: string | null;
+  readonly categoria: string;
+  readonly marca: string;
+  readonly quantidade_texto: string | null;
+  readonly imagem: string | null;
+  readonly ordem: number;
+}
+
+export function toQuoteCatalogProducts(products: readonly Product[]): QuoteCatalogProduct[] {
+  return products.map((product) => ({
+    id: product.id,
+    slug: product.slug,
+    nome: product.nome,
+    sabor: product.sabor,
+    categoria: product.categoria,
+    marca: product.marca,
+    quantidade_texto: product.quantidade_texto,
+    imagem: product.imagem,
+    ordem: product.ordem,
+  }));
+}
+
+export function formatQuoteItemsCount(count: number): string {
+  if (count === 1) {
+    return '1 item na lista';
+  }
+  return `${count} itens na lista`;
+}
+
 export function selectCategorySummary(
   items: readonly QuoteItem[],
   products: readonly Pick<Product, 'id' | 'categoria'>[],
