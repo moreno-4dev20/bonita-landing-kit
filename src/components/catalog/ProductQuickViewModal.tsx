@@ -68,6 +68,7 @@ export function ProductQuickViewModal({
             headingLevel="h2"
             headingId={headingId}
             onAddToCart={onAddToCart}
+            onBeforeOpenDrawer={onClose}
             footerSlot={
               <Link
                 href={`/produtos/${product.slug}`}

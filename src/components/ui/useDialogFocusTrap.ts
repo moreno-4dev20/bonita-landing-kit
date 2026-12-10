@@ -31,7 +31,7 @@ export function useDialogFocusTrap({
       return;
     }
 
-    const previousFocus =
+    const targetToRestore =
       returnFocusRef.current ??
       (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     const previousOverflow = document.body.style.overflow;
@@ -79,9 +79,8 @@ export function useDialogFocusTrap({
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = previousOverflow;
-      const target = returnFocusRef.current ?? previousFocus;
-      if (target && target.isConnected) {
-        target.focus();
+      if (targetToRestore && targetToRestore.isConnected) {
+        targetToRestore.focus();
       }
     };
   }, [isOpen, dialogRef, initialFocusRef]);

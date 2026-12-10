@@ -24,6 +24,7 @@ interface ProductDetailsContentProps {
   headingLevel?: 'h1' | 'h2';
   headingId?: string;
   onAddToCart?: (product: Product, quantity: number) => void;
+  onBeforeOpenDrawer?: () => void;
   showPrices?: boolean;
   footerSlot?: ReactNode;
 }
@@ -34,6 +35,7 @@ export function ProductDetailsContent({
   headingLevel = 'h1',
   headingId,
   onAddToCart,
+  onBeforeOpenDrawer,
   showPrices = process.env.NEXT_PUBLIC_SHOW_PRICES === 'true',
   footerSlot,
 }: ProductDetailsContentProps): JSX.Element {
@@ -193,7 +195,11 @@ export function ProductDetailsContent({
                 </p>
                 <button
                   type="button"
-                  onClick={(event) => quoteUI.openDrawer(event.currentTarget)}
+                  onClick={(event) => {
+                    const trigger = event.currentTarget;
+                    onBeforeOpenDrawer?.();
+                    quoteUI.openDrawer(onBeforeOpenDrawer ? undefined : trigger);
+                  }}
                   className="inline-flex min-h-tap items-center rounded-pill bg-bonita-white px-4 py-2 text-sm font-semibold text-bonita-green-900 ring-1 ring-bonita-green-700 transition-colors hover:bg-bonita-cream-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-bonita-green-900"
                 >
                   Ver lista

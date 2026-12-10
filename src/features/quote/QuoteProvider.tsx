@@ -131,6 +131,9 @@ export function QuoteProvider({
   );
 
   const clearQuoteWithUndo = useCallback(() => {
+    if (store.getState().items.length === 0) {
+      return;
+    }
     clearUndoTimer();
     store.getState().clear();
     setAnnouncement('Lista limpa. Você pode desfazer esta ação.');
