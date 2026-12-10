@@ -33,14 +33,16 @@ export const ProductSchema = z.object({
   status: ProductStatusSchema,
   ingredientes: z.string().nullable(),
   alergicos: z.array(ProductAllergenSchema).nullable(),
-  informacao_nutricional: z.object({
-    fonte: z.string().nullable(),
-    porcao: z.string().nullable(),
-    porcoes_por_embalagem: z.number().nullable(),
-    por_100g: z.record(z.number()).nullable(),
-    por_porcao: z.record(z.number()).nullable(),
-    selo_frontal: z.string().nullable(),
-  }).nullable(),
+  informacao_nutricional: z
+    .object({
+      fonte: z.string().nullable(),
+      porcao: z.string().nullable(),
+      porcoes_por_embalagem: z.number().nullable(),
+      por_100g: z.record(z.number()).nullable(),
+      por_porcao: z.record(z.number()).nullable(),
+      selo_frontal: z.string().nullable(),
+    })
+    .nullable(),
   conservacao: z.string().nullable(),
   observacoes_internas: z.string().nullable(),
   ordem: z.number(),

@@ -43,14 +43,14 @@ const config: Config = {
         pill: 'var(--radius-pill)',
       },
       spacing: {
-        'section': 'var(--space-section)',
+        section: 'var(--space-section)',
         'tap-min': 'var(--tap-min)',
       },
       minHeight: {
-        'tap': 'var(--tap-min)',
+        tap: 'var(--tap-min)',
       },
       minWidth: {
-        'tap': 'var(--tap-min)',
+        tap: 'var(--tap-min)',
       },
     },
   },

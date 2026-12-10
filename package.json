@@ -43,7 +43,8 @@
     "@testing-library/react": "14.3.1",
     "@testing-library/jest-dom": "6.6.3",
     "happy-dom": "13.10.1",
-    "tsx": "4.19.1"
+    "tsx": "4.19.1",
+    "@vitejs/plugin-react": "4.3.1"
   },
   "engines": {
     "node": ">=20.0.0"

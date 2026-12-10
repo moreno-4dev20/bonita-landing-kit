@@ -6,6 +6,7 @@ description: Confere data/products.json contra a planilha de preços (assets/ori
 # Conferência dos dados do catálogo (Bonita)
 
 ## Passos
+
 1. **Leia** `docs/02-catalogo-e-produtos.md` e `docs/08-decisoes-pendentes.md`.
 2. **Valide o JSON:** ids únicos; todos os `imagem` apontam para arquivos existentes; `status` ∈ {ativo, confirmar, inativo}; `marca` ∈ {Bonita, Jumirim, confirmar}; `preco_centavos` inteiro; `exibir_preco` falso por padrão. Use `pnpm products:check` se existir; se não, escreva uma verificação rápida e mostre a saída real.
 3. **Compare com a planilha** (`extract-text` ou biblioteca de planilhas): para cada produto ativo, confira **nome, peso (líquido/drenado), unidade e preço**. Liste diferenças (ex.: 280 g sem confirmação de peso líquido/drenado).
@@ -15,6 +16,7 @@ description: Confere data/products.json contra a planilha de preços (assets/ori
 7. **Relate**; **não altere** os dados sem aprovação.
 
 ## Formato do relatório
+
 ```
 ## Validação técnica do JSON (saída real)
 ## Divergências planilha × JSON — tabela: id | campo | planilha | JSON
@@ -25,6 +27,7 @@ description: Confere data/products.json contra a planilha de preços (assets/ori
 ```
 
 ## Regras
+
 - A **planilha é a fonte de preços e pesos**; os **rótulos** são a fonte de ingredientes/nutrição; o **cliente** decide o resto.
 - Não preencher alergênicos, validade ou conservação por conta própria.
 - `observacoes_internas` nunca vai para a interface, para a mensagem nem para o e-mail.

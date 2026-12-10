@@ -62,9 +62,7 @@ function validateProducts(): void {
 
     activeProducts.forEach((produto) => {
       if (!produto.nome || !produto.categoria || !produto.unidade_venda) {
-        invalidProducts.push(
-          `${produto.id}: faltam nome, categoria ou unidade_venda`
-        );
+        invalidProducts.push(`${produto.id}: faltam nome, categoria ou unidade_venda`);
       }
     });
 
@@ -77,9 +75,7 @@ function validateProducts(): void {
     // Relatório de sucesso
     console.log('✅ Validação de produtos passou!');
     console.log(`   • Total de produtos: ${result.data.produtos.length}`);
-    console.log(
-      `   • Produtos ativos: ${activeProducts.length}`
-    );
+    console.log(`   • Produtos ativos: ${activeProducts.length}`);
     console.log(
       `   • Produtos a confirmar: ${result.data.produtos.filter((p) => p.status === 'confirmar').length}`
     );
