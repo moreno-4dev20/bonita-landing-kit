@@ -25,6 +25,8 @@ export function ProductQuickViewModal({
   const headingId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!product) {
@@ -41,7 +43,7 @@ export function ProductQuickViewModal({
     const handleKeyDown = (event: KeyboardEvent): void => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
 
@@ -75,7 +77,7 @@ export function ProductQuickViewModal({
       document.body.style.overflow = previousOverflow;
       previousFocus?.focus();
     };
-  }, [product, onClose]);
+  }, [product]);
 
   if (!product) {
     return null;

@@ -46,6 +46,11 @@ describe('ProductDetailsContent', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'Amendoim crocante — Pimenta' })
     ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Ingredientes' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Alergênicos' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'Informação nutricional' })
+    ).toBeInTheDocument();
     expect(screen.getByText('Amendoim crocante')).toBeInTheDocument();
     expect(screen.getByText('Embalagem: pote · 2,1 kg')).toBeInTheDocument();
     expect(screen.getByText('Amendoim, farinha de trigo, sal.')).toBeInTheDocument();
@@ -102,6 +107,11 @@ describe('ProductDetailsContent', () => {
     fireEvent.click(increaseBtn);
     fireEvent.click(increaseBtn);
     expect(qtyInput).toHaveValue(3);
+
+    fireEvent.change(qtyInput, { target: { value: '' } });
+    expect(qtyInput).toHaveValue(null);
+    fireEvent.blur(qtyInput);
+    expect(qtyInput).toHaveValue(1);
 
     fireEvent.change(qtyInput, { target: { value: '150' } });
     expect(qtyInput).toHaveValue(99);

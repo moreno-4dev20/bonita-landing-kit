@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
-import { AlertTriangle, Minus, Plus } from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
 import type { Product } from '@/lib/product-schema';
 import {
   clampQuantity,
@@ -14,6 +14,7 @@ import {
   MIN_ITEM_QUANTITY,
 } from '@/lib/catalog';
 import { ProductImage } from '@/components/ui/ProductImage';
+import { ProductNutritionTable } from './ProductNutritionTable';
 
 interface ProductDetailsContentProps {
   product: Product;
@@ -23,10 +24,6 @@ interface ProductDetailsContentProps {
   onAddToCart?: (product: Product, quantity: number) => void;
   showPrices?: boolean;
   footerSlot?: ReactNode;
-}
-
-function formatFrontSealText(seal: string): string {
-  return seal.replace(/\s*\(aparece no rótulo\)\s*/i, '').trim();
 }
 
 export function ProductDetailsContent({
@@ -39,21 +36,42 @@ export function ProductDetailsContent({
   footerSlot,
 }: ProductDetailsContentProps): JSX.Element {
   const [quantity, setQuantity] = useState<number>(MIN_ITEM_QUANTITY);
+  const [quantityInput, setQuantityInput] = useState<string>(String(MIN_ITEM_QUANTITY));
 
   const displayName = getProductDisplayName(product);
   const brandLabel = getVisibleBrandLabel(product.marca);
   const shouldShowPrice = showPrices && product.exibir_preco && product.preco_centavos !== null;
-  const nutritionRows = product.informacao_nutricional
-    ? formatNutritionRows(product.informacao_nutricional)
-    : [];
-  const frontSeal = product.informacao_nutricional?.selo_frontal
-    ? formatFrontSealText(product.informacao_nutricional.selo_frontal)
-    : null;
+  const hasAllergens = Boolean(product.alergicos && product.alergicos.length > 0);
+  const hasNutrition = Boolean(
+    product.informacao_nutricional && formatNutritionRows(product.informacao_nutricional).length > 0
+  );
+  const hasDetails = Boolean(
+    product.ingredientes || hasAllergens || product.conservacao || hasNutrition
+  );
 
   const HeadingTag = headingLevel;
+  const SubheadingTag = headingLevel === 'h1' ? 'h2' : 'h3';
 
-  const handleQuantityChange = (nextValue: number): void => {
-    setQuantity(clampQuantity(nextValue));
+  const commitQuantity = (nextValue: number): void => {
+    const clamped = clampQuantity(nextValue);
+    setQuantity(clamped);
+    setQuantityInput(String(clamped));
+  };
+
+  const handleInputChange = (rawValue: string): void => {
+    if (rawValue === '') {
+      setQuantityInput('');
+      return;
+    }
+    const parsed = Number(rawValue);
+    if (!Number.isFinite(parsed)) {
+      return;
+    }
+    commitQuantity(parsed);
+  };
+
+  const handleInputBlur = (): void => {
+    commitQuantity(Number(quantityInput));
   };
 
   return (
@@ -117,7 +135,7 @@ export function ProductDetailsContent({
               <div className="flex items-center rounded-pill border border-bonita-green-700 bg-bonita-white">
                 <button
                   type="button"
-                  onClick={() => handleQuantityChange(quantity - 1)}
+                  onClick={() => commitQuantity(quantity - 1)}
                   disabled={quantity <= MIN_ITEM_QUANTITY}
                   aria-label={`Diminuir quantidade de ${displayName}`}
                   className="flex min-h-tap min-w-tap items-center justify-center rounded-l-pill text-bonita-green-700 transition-colors hover:bg-bonita-green-100 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-bonita-green-900"
@@ -129,15 +147,16 @@ export function ProductDetailsContent({
                   type="number"
                   min={MIN_ITEM_QUANTITY}
                   max={MAX_ITEM_QUANTITY}
-                  value={quantity}
-                  onChange={(event) => handleQuantityChange(Number(event.target.value))}
+                  value={quantityInput}
+                  onChange={(event) => handleInputChange(event.target.value)}
+                  onBlur={handleInputBlur}
                   aria-label={`Quantidade de ${displayName}`}
                   className="min-h-tap w-14 bg-transparent text-center text-base font-bold text-bonita-ink focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-bonita-green-900"
                 />
 
                 <button
                   type="button"
-                  onClick={() => handleQuantityChange(quantity + 1)}
+                  onClick={() => commitQuantity(quantity + 1)}
                   disabled={quantity >= MAX_ITEM_QUANTITY}
                   aria-label={`Aumentar quantidade de ${displayName}`}
                   className="flex min-h-tap min-w-tap items-center justify-center rounded-r-pill text-bonita-green-700 transition-colors hover:bg-bonita-green-100 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-bonita-green-900"
@@ -148,7 +167,7 @@ export function ProductDetailsContent({
 
               <button
                 type="button"
-                onClick={() => onAddToCart?.(product, quantity)}
+                onClick={() => onAddToCart?.(product, clampQuantity(Number(quantityInput)))}
                 className="min-h-tap flex-1 rounded-pill bg-bonita-green-700 px-6 py-3 text-base font-semibold text-bonita-white transition-colors hover:bg-bonita-green-900 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-bonita-green-900 focus-visible:ring-offset-2 active:scale-95"
               >
                 Adicionar à lista
@@ -160,29 +179,26 @@ export function ProductDetailsContent({
         </div>
       </div>
 
-      {(product.ingredientes ||
-        (product.alergicos && product.alergicos.length > 0) ||
-        product.conservacao ||
-        nutritionRows.length > 0) && (
+      {hasDetails && (
         <div className="grid gap-6 border-t border-bonita-green-100 pt-8 md:grid-cols-2">
           <div className="space-y-6">
             {product.ingredientes && (
               <section aria-label="Ingredientes">
-                <h3 className="mb-2 font-heading text-xl font-bold text-bonita-green-900">
+                <SubheadingTag className="mb-2 font-heading text-xl font-bold text-bonita-green-900">
                   Ingredientes
-                </h3>
+                </SubheadingTag>
                 <p className="text-sm leading-relaxed text-bonita-ink">{product.ingredientes}</p>
               </section>
             )}
 
-            {product.alergicos && product.alergicos.length > 0 && (
+            {hasAllergens && product.alergicos && (
               <section
                 aria-label="Alergênicos"
                 className="rounded-card border border-bonita-red-700 bg-bonita-cream-100 p-4"
               >
-                <h3 className="mb-1 font-heading text-lg font-bold text-bonita-red-700">
+                <SubheadingTag className="mb-1 font-heading text-lg font-bold text-bonita-red-700">
                   Alergênicos
-                </h3>
+                </SubheadingTag>
                 <p className="text-sm font-semibold text-bonita-ink">
                   Contém: {product.alergicos.map(formatAllergenLabel).join(', ')}.
                 </p>
@@ -191,70 +207,19 @@ export function ProductDetailsContent({
 
             {product.conservacao && (
               <section aria-label="Conservação">
-                <h3 className="mb-2 font-heading text-xl font-bold text-bonita-green-900">
+                <SubheadingTag className="mb-2 font-heading text-xl font-bold text-bonita-green-900">
                   Conservação
-                </h3>
+                </SubheadingTag>
                 <p className="text-sm leading-relaxed text-bonita-ink">{product.conservacao}</p>
               </section>
             )}
           </div>
 
-          {nutritionRows.length > 0 && product.informacao_nutricional && (
-            <section
-              aria-label="Informação nutricional"
-              className="rounded-card border border-bonita-green-100 bg-bonita-white p-5"
-            >
-              <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <h3 className="font-heading text-xl font-bold text-bonita-green-900">
-                    Informação nutricional
-                  </h3>
-                  {product.informacao_nutricional.porcao && (
-                    <p className="text-sm text-bonita-gray-700">
-                      Porção: {product.informacao_nutricional.porcao}
-                    </p>
-                  )}
-                </div>
-
-                {frontSeal && (
-                  <div className="inline-flex items-center gap-1.5 rounded-lg border-2 border-bonita-ink bg-bonita-white px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-bonita-ink">
-                    <AlertTriangle aria-hidden="true" className="h-4 w-4 shrink-0" />
-                    <span>{frontSeal}</span>
-                  </div>
-                )}
-              </div>
-
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-left text-sm">
-                  <thead>
-                    <tr className="border-b border-bonita-green-100 text-bonita-green-900">
-                      <th scope="col" className="py-2 pr-3 font-bold">
-                        Nutriente
-                      </th>
-                      <th scope="col" className="py-2 px-3 text-right font-bold">
-                        100 g
-                      </th>
-                      <th scope="col" className="py-2 pl-3 text-right font-bold">
-                        Porção
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {nutritionRows.map((row) => (
-                      <tr key={row.key} className="border-b border-bonita-green-100 last:border-0">
-                        <th scope="row" className="py-2 pr-3 font-medium text-bonita-ink">
-                          {row.label}
-                        </th>
-                        <td className="py-2 px-3 text-right text-bonita-gray-700">{row.per100g}</td>
-                        <td className="py-2 pl-3 text-right text-bonita-gray-700">
-                          {row.perPortion}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
+          {product.informacao_nutricional && (
+            <ProductNutritionTable
+              nutrition={product.informacao_nutricional}
+              headingLevel={SubheadingTag}
+            />
           )}
         </div>
       )}

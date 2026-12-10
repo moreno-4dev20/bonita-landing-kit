@@ -46,6 +46,7 @@ describe('ProductQuickViewModal', () => {
 
     const dialog = screen.getByRole('dialog');
     expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(screen.getByRole('button', { name: 'Fechar detalhes do produto' })).toHaveFocus();
     expect(
       screen.getByRole('heading', { level: 2, name: 'Batata a vinagrete' })
     ).toBeInTheDocument();
