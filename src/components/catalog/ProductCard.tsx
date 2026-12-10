@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import type { Product } from '@/lib/product-schema';
 import { formatPriceCents, getProductDisplayName, getVisibleBrandLabel } from '@/lib/catalog';
