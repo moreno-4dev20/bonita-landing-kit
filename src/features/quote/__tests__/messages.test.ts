@@ -28,7 +28,6 @@ const SAMPLE_ITEMS: QuoteOrderItem[] = [
       marca: 'Bonita',
       categoria: 'amendoim',
       quantidade_texto: '2,1 kg',
-      unidade_venda: 'pote',
     },
   },
   {
@@ -40,7 +39,6 @@ const SAMPLE_ITEMS: QuoteOrderItem[] = [
       marca: 'Bonita',
       categoria: 'conservas',
       quantidade_texto: '3,8 kg líquido · 3,1 kg drenado',
-      unidade_venda: 'balde',
     },
   },
   {
@@ -52,7 +50,6 @@ const SAMPLE_ITEMS: QuoteOrderItem[] = [
       marca: 'Jumirim',
       categoria: 'petiscos',
       quantidade_texto: '1,3 kg',
-      unidade_venda: 'pote',
     },
   },
 ];
@@ -115,7 +112,6 @@ describe('quote messages builders', () => {
             marca: 'confirmar',
             categoria: 'petiscos',
             quantidade_texto: '280 g',
-            unidade_venda: 'pote',
           },
         },
       ],
@@ -137,7 +133,6 @@ describe('quote messages builders', () => {
         marca: index % 7 === 0 ? 'Jumirim' : 'Bonita',
         categoria: index < 15 ? 'amendoim' : 'conservas',
         quantidade_texto: '2,1 kg líquido · 1,8 kg drenado',
-        unidade_venda: 'pote',
       },
     }));
 
@@ -161,7 +156,6 @@ describe('quote messages builders', () => {
         marca: 'Jumirim',
         categoria: `categoria-${index + 1}`,
         quantidade_texto: '3,8 kg líquido · 3,1 kg drenado',
-        unidade_venda: 'balde',
       },
     }));
 

@@ -11,7 +11,7 @@ const UNCONFIRMED_BRAND = 'confirmar';
 export interface QuoteOrderItem {
   readonly product: Pick<
     Product,
-    'id' | 'nome' | 'sabor' | 'marca' | 'categoria' | 'quantidade_texto' | 'unidade_venda'
+    'id' | 'nome' | 'sabor' | 'marca' | 'categoria' | 'quantidade_texto'
   >;
   readonly qtd: number;
 }
