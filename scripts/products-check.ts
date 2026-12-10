@@ -39,6 +39,41 @@ function validateProducts(): void {
       process.exit(1);
     }
 
+    // Validar slugs únicos
+    const slugs = new Set<string>();
+    const duplicateSlugs: string[] = [];
+
+    result.data.produtos.forEach((produto) => {
+      if (slugs.has(produto.slug)) {
+        duplicateSlugs.push(produto.slug);
+      }
+      slugs.add(produto.slug);
+    });
+
+    if (duplicateSlugs.length > 0) {
+      console.error('❌ Slugs duplicados encontrados:');
+      duplicateSlugs.forEach((slug) => console.error(`   - ${slug}`));
+      process.exit(1);
+    }
+
+    // Validar categorias referenciadas existem
+    const validCategoryIds = new Set(result.data._meta.categorias.map((c) => c.id));
+    const invalidCategories: string[] = [];
+
+    result.data.produtos.forEach((produto) => {
+      if (!validCategoryIds.has(produto.categoria)) {
+        invalidCategories.push(
+          `${produto.id}: categoria "${produto.categoria}" não existe em _meta.categorias`
+        );
+      }
+    });
+
+    if (invalidCategories.length > 0) {
+      console.error('❌ Produtos com categorias inválidas:');
+      invalidCategories.forEach((p) => console.error(`   - ${p}`));
+      process.exit(1);
+    }
+
     // Validar imagens de produtos ativos
     const activeProducts = result.data.produtos.filter((p) => p.status === 'ativo');
     const missingImages: string[] = [];
