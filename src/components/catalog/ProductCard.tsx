@@ -6,18 +6,18 @@ interface ProductCardProps {
   product: Product;
   onAddToCart?: (product: Product) => void;
   priority?: boolean;
+  showPrices?: boolean;
 }
-
-const SHOW_PRICES = process.env.NEXT_PUBLIC_SHOW_PRICES === 'true';
 
 export function ProductCard({
   product,
   onAddToCart,
   priority = false,
+  showPrices = process.env.NEXT_PUBLIC_SHOW_PRICES === 'true',
 }: ProductCardProps): JSX.Element {
   const displayName = getProductDisplayName(product);
   const brandLabel = getVisibleBrandLabel(product.marca);
-  const shouldShowPrice = SHOW_PRICES && product.exibir_preco && product.preco_centavos !== null;
+  const shouldShowPrice = showPrices && product.exibir_preco && product.preco_centavos !== null;
 
   return (
     <article className="flex flex-col overflow-hidden rounded-card bg-bonita-white ring-1 ring-bonita-green-100 transition-shadow hover:shadow-lg">

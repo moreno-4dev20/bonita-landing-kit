@@ -17,6 +17,11 @@ export function CatalogWithSearchParams({
   const initialCategory = searchParams.get('categoria') ?? undefined;
 
   return (
-    <CatalogSection products={products} categories={categories} initialCategory={initialCategory} />
+    <CatalogSection
+      key={initialCategory ?? 'all'}
+      products={products}
+      categories={categories}
+      initialCategory={initialCategory}
+    />
   );
 }

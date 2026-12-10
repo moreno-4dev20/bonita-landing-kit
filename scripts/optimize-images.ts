@@ -81,7 +81,7 @@ function generateImageManifest(images: Map<string, ImageInfo>): void {
   );
 
   const manifestPath = path.join(OUTPUT_DIR, 'manifest.json');
-  fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
+  fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
   console.log(`📋 Manifest written to ${manifestPath}`);
 }
 

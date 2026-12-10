@@ -1,10 +1,11 @@
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { CatalogWithSearchParams } from '@/components/catalog/CatalogWithSearchParams';
 import { getActiveProducts, getCategories } from '@/lib/products';
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'Catálogo — Bonita Alimentos',
   description:
     'Navegue nosso catálogo completo de amendoim crocante, conservas a vinagrete, petiscos e ovos frescos.',

@@ -97,6 +97,7 @@ describe('CatalogSection', () => {
     expect(screen.queryByText('Biribiri em conserva')).not.toBeInTheDocument();
     expect(screen.getByText('Marca Jumirim')).toBeInTheDocument();
     expect(screen.queryByText('Marca confirmar')).not.toBeInTheDocument();
+    expect(screen.queryByText(/R\$/)).not.toBeInTheDocument();
     expect(screen.getByText('3 produtos encontrados')).toBeInTheDocument();
   });
 

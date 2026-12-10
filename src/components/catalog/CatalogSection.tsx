@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Search, X } from 'lucide-react';
 import type { Product, ProductCategory } from '@/lib/product-schema';
 import { filterProducts, resolveValidCategoryId } from '@/lib/catalog';
@@ -34,10 +34,6 @@ export function CatalogSection({
     resolveValidCategoryId(initialCategory, categories)
   );
   const [searchQuery, setSearchQuery] = useState('');
-
-  useEffect(() => {
-    setSelectedCategory(resolveValidCategoryId(initialCategory, categories));
-  }, [initialCategory, categories]);
 
   const filteredProducts = filterProducts(products, {
     categoryId: selectedCategory,
