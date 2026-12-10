@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-label="Padrão geométrico Bonita (triângulos)">
+  <title>Padrão geométrico Bonita</title>
+  <rect width="240" height="240" fill="#FAF0E6"/>
+  <polygon points="0,0 120,0 0,120" fill="#F3040A"/>
+  <polygon points="120,0 240,0 240,120" fill="#F0783C"/>
+  <polygon points="0,120 120,240 0,240" fill="#F0783C"/>
+  <polygon points="240,120 240,240 120,240" fill="#0F9B72"/>
+  <polygon points="120,0 240,120 120,240 0,120" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+  <line x1="0" y1="0" x2="240" y2="240" stroke="#FFFFFF" stroke-width="8"/>
+</svg>
