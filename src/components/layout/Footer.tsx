@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { landingContent } from '@/content/landing';
 
 export function Footer(): JSX.Element {
@@ -40,7 +41,7 @@ export function Footer(): JSX.Element {
                 </a>
               </div>
               <div>
-                <p className="text-xs text-bonita-green-200">CNPJ: {landingContent.contact.cnpj}</p>
+                <p className="text-xs text-bonita-green-100">CNPJ: {landingContent.contact.cnpj}</p>
               </div>
             </div>
           </div>
@@ -51,9 +52,9 @@ export function Footer(): JSX.Element {
             <ul className="space-y-2 text-sm">
               {landingContent.header.links.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="transition-colors hover:text-bonita-green-300">
+                  <Link href={link.href} className="transition-colors hover:text-bonita-green-300">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -65,9 +66,9 @@ export function Footer(): JSX.Element {
             <ul className="space-y-2 text-sm">
               {landingContent.footer.links.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="transition-colors hover:text-bonita-green-300">
+                  <Link href={link.href} className="transition-colors hover:text-bonita-green-300">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -78,7 +79,7 @@ export function Footer(): JSX.Element {
         <div className="my-8 border-t border-bonita-green-700" />
 
         {/* Copyright */}
-        <div className="text-center text-sm text-bonita-green-200">
+        <div className="text-center text-sm text-bonita-green-100">
           <p>{landingContent.footer.copyright}</p>
         </div>
       </div>

@@ -15,10 +15,10 @@ export const landingContent = {
     brand: 'Bonita Alimentos',
     tagline: 'Pimenta Bonita',
     links: [
-      { label: 'Produtos', href: '#categorias' },
-      { label: 'Como pedir', href: '#como-pedir' },
-      { label: 'Sobre', href: '#sobre' },
-      { label: 'Contato', href: '#contato' },
+      { label: 'Produtos', href: '/catalogo' },
+      { label: 'Como pedir', href: '/#como-pedir' },
+      { label: 'Sobre', href: '/#sobre' },
+      { label: 'Contato', href: '/#contato' },
     ],
   },
 

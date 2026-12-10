@@ -14,13 +14,13 @@ export function Header(): JSX.Element {
         {/* Navigation */}
         <nav className="hidden gap-8 md:flex">
           {landingContent.header.links.map((link) => (
-            <a
+            <Link
               key={link.href}
               href={link.href}
               className="text-sm font-medium text-bonita-ink transition-colors hover:text-bonita-green-700"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
