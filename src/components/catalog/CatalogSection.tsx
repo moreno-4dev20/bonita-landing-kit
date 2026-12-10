@@ -6,12 +6,13 @@ import type { Product, ProductCategory } from '@/lib/product-schema';
 import { filterProducts, resolveValidCategoryId } from '@/lib/catalog';
 import { CategoryFilter } from './CategoryFilter';
 import { ProductGrid } from './ProductGrid';
+import { ProductQuickViewModal } from './ProductQuickViewModal';
 
 interface CatalogSectionProps {
   products: readonly Product[];
   categories: readonly ProductCategory[];
   initialCategory?: string;
-  onAddToCart?: (product: Product) => void;
+  onAddToCart?: (product: Product, quantity?: number) => void;
 }
 
 function formatResultCount(count: number): string {
@@ -34,11 +35,16 @@ export function CatalogSection({
     resolveValidCategoryId(initialCategory, categories)
   );
   const [searchQuery, setSearchQuery] = useState('');
+  const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
 
   const filteredProducts = filterProducts(products, {
     categoryId: selectedCategory,
     query: searchQuery,
   });
+
+  const quickViewCategoryName = quickViewProduct
+    ? categories.find((category) => category.id === quickViewProduct.categoria)?.nome
+    : undefined;
 
   const handleClearFilters = (): void => {
     setSelectedCategory(undefined);
@@ -96,9 +102,17 @@ export function CatalogSection({
 
       <ProductGrid
         products={filteredProducts}
-        onAddToCart={onAddToCart}
+        onAddToCart={onAddToCart ? (product) => onAddToCart(product, 1) : undefined}
+        onQuickView={setQuickViewProduct}
         hasCatalogProducts={products.length > 0}
         onClearFilters={handleClearFilters}
+      />
+
+      <ProductQuickViewModal
+        product={quickViewProduct}
+        categoryName={quickViewCategoryName}
+        onClose={() => setQuickViewProduct(null)}
+        onAddToCart={onAddToCart}
       />
     </section>
   );

@@ -162,6 +162,23 @@ describe('CatalogSection', () => {
     );
 
     expect(handleAdd).toHaveBeenCalledTimes(1);
-    expect(handleAdd).toHaveBeenCalledWith(expect.objectContaining({ id: 'amendoim-pimenta' }));
+    expect(handleAdd).toHaveBeenCalledWith(expect.objectContaining({ id: 'amendoim-pimenta' }), 1);
+  });
+
+  it('links product titles to /produtos/[slug] and opens quick view modal', () => {
+    render(<CatalogSection products={SAMPLE_PRODUCTS} categories={CATEGORIES} />);
+
+    expect(screen.getByRole('link', { name: 'Amendoim crocante — Pimenta' })).toHaveAttribute(
+      'href',
+      '/produtos/amendoim-pimenta'
+    );
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Visualização rápida de Amendoim crocante — Pimenta' })
+    );
+
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });

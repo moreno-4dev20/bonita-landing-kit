@@ -4,6 +4,7 @@ import { ProductCard } from './ProductCard';
 interface ProductGridProps {
   products: readonly Product[];
   onAddToCart?: (product: Product) => void;
+  onQuickView?: (product: Product) => void;
   hasCatalogProducts?: boolean;
   onClearFilters?: () => void;
 }
@@ -11,6 +12,7 @@ interface ProductGridProps {
 export function ProductGrid({
   products,
   onAddToCart,
+  onQuickView,
   hasCatalogProducts = true,
   onClearFilters,
 }: ProductGridProps): JSX.Element {
@@ -46,6 +48,7 @@ export function ProductGrid({
           key={product.id}
           product={product}
           onAddToCart={onAddToCart}
+          onQuickView={onQuickView}
           priority={index < 2}
         />
       ))}

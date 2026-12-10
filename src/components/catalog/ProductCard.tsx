@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import type { Product } from '@/lib/product-schema';
 import { formatPriceCents, getProductDisplayName, getVisibleBrandLabel } from '@/lib/catalog';
 import { ProductImage } from '@/components/ui/ProductImage';
@@ -5,6 +6,7 @@ import { ProductImage } from '@/components/ui/ProductImage';
 interface ProductCardProps {
   product: Product;
   onAddToCart?: (product: Product) => void;
+  onQuickView?: (product: Product) => void;
   priority?: boolean;
   showPrices?: boolean;
 }
@@ -12,18 +14,20 @@ interface ProductCardProps {
 export function ProductCard({
   product,
   onAddToCart,
+  onQuickView,
   priority = false,
   showPrices = process.env.NEXT_PUBLIC_SHOW_PRICES === 'true',
 }: ProductCardProps): JSX.Element {
   const displayName = getProductDisplayName(product);
   const brandLabel = getVisibleBrandLabel(product.marca);
   const shouldShowPrice = showPrices && product.exibir_preco && product.preco_centavos !== null;
+  const productHref = `/produtos/${product.slug}`;
 
   return (
     <article className="flex flex-col overflow-hidden rounded-card bg-bonita-white ring-1 ring-bonita-green-100 transition-shadow hover:shadow-lg">
-      <div className="relative">
-        <ProductImage src={product.imagem} alt={displayName} priority={priority} />
-      </div>
+      <Link href={productHref} tabIndex={-1} aria-hidden="true" className="block">
+        <ProductImage src={product.imagem} alt="" priority={priority} />
+      </Link>
 
       <div className="flex flex-1 flex-col p-3 sm:p-4">
         {brandLabel && (
@@ -33,7 +37,12 @@ export function ProductCard({
         )}
 
         <h3 className="mb-1 line-clamp-2 font-heading text-base font-bold text-bonita-ink sm:text-lg">
-          {displayName}
+          <Link
+            href={productHref}
+            className="text-bonita-ink hover:text-bonita-green-700 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-bonita-green-900"
+          >
+            {displayName}
+          </Link>
         </h3>
 
         {product.quantidade_texto && (
@@ -51,14 +60,27 @@ export function ProductCard({
 
         <div className="flex-1" />
 
-        <button
-          type="button"
-          onClick={() => onAddToCart?.(product)}
-          className="min-h-tap w-full rounded-pill bg-bonita-green-700 px-4 py-2.5 text-sm font-semibold text-bonita-white transition-colors hover:bg-bonita-green-900 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-bonita-green-900 focus-visible:ring-offset-2 active:scale-95"
-          aria-label={`Adicionar ${displayName} à lista`}
-        >
-          Adicionar à lista
-        </button>
+        <div className="space-y-2">
+          {onQuickView && (
+            <button
+              type="button"
+              onClick={() => onQuickView(product)}
+              className="min-h-tap w-full rounded-pill border border-bonita-green-700 bg-bonita-white px-4 py-2 text-sm font-semibold text-bonita-green-700 transition-colors hover:bg-bonita-green-100 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-bonita-green-900 focus-visible:ring-offset-2"
+              aria-label={`Visualização rápida de ${displayName}`}
+            >
+              Ver rápido
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={() => onAddToCart?.(product)}
+            className="min-h-tap w-full rounded-pill bg-bonita-green-700 px-4 py-2.5 text-sm font-semibold text-bonita-white transition-colors hover:bg-bonita-green-900 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-bonita-green-900 focus-visible:ring-offset-2 active:scale-95"
+            aria-label={`Adicionar ${displayName} à lista`}
+          >
+            Adicionar à lista
+          </button>
+        </div>
       </div>
     </article>
   );
