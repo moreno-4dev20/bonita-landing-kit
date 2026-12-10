@@ -33,6 +33,7 @@ const config: Config = {
           500: '#0F9B72',
         },
         'bonita-ink': '#1B1B1B',
+        'bonita-white': '#FFFFFF',
       },
       fontFamily: {
         heading: ['var(--font-heading)', 'system-ui', 'sans-serif'],

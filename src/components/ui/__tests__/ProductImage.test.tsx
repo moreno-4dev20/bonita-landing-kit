@@ -46,6 +46,15 @@ describe('ProductImage Component', () => {
     expect(img).toHaveAttribute('sizes');
   });
 
+  it('should normalize fotos/ prefix from products.json image paths', () => {
+    render(<ProductImage src="fotos/amendoim-pimenta.jpg" alt="Amendoim Pimenta" />);
+
+    const img = screen.getByAltText('Amendoim Pimenta');
+    const srcAttr = img.getAttribute('src') ?? '';
+    expect(srcAttr).toContain('amendoim-pimenta.jpg');
+    expect(srcAttr).not.toContain('fotos');
+  });
+
   it('should accept custom sizes prop', () => {
     const customSizes = '(max-width: 480px) 100px, (max-width: 1024px) 200px, 400px';
     render(<ProductImage src="test.jpg" alt="Test" sizes={customSizes} />);

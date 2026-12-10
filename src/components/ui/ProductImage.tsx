@@ -23,10 +23,12 @@ export function ProductImage({
     );
   }
 
+  const normalizedSrc = src.replace(/^fotos\//, '');
+
   return (
-    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-bonita-gray-700">
+    <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg bg-bonita-cream-100">
       <Image
-        src={`/images/${src}`}
+        src={`/images/${normalizedSrc}`}
         alt={alt}
         fill
         priority={priority}
