@@ -19,7 +19,7 @@
 
 - [x] **B07 Estado da lista.** `features/quote/store.ts` com persistência versionada e saneamento. _Aceite (testes):_ ids desconhecidos removidos; quantidade 1–99; máx. 40 itens; funciona sem `localStorage`.
 - [x] **B08 Interface da lista.** Botão no cartão e nos detalhes, contador com `aria-live`, gaveta/tela cheia com foco preso, quantidade, remover, limpar com desfazer. _Aceite:_ fluxo completo por teclado e no celular.
-- [ ] **B09 Mensagens.** `features/quote/messages.ts`: `buildWhatsAppText`, `buildWhatsAppUrl`, `buildEmail` + `reference.ts`. _Aceite (testes):_ modelo de `docs/03`; limite ~1.800 caracteres com agrupamento por categoria; escape; itens com marca ≠ Bonita; sem preços.
+- [x] **B09 Mensagens.** `features/quote/messages.ts`: `buildWhatsAppText`, `buildWhatsAppUrl`, `buildEmail` + `reference.ts`. _Aceite (testes):_ modelo de `docs/03`; limite ~1.800 caracteres com agrupamento por categoria; escape; itens com marca ≠ Bonita; sem preços.
 - [ ] **B10 Formulário e envio.** Formulário (campos, validação, consentimento, honeypot), ordem de ações do clique (abrir WhatsApp síncrono + `fetch` com `keepalive`), tela de confirmação, fallback `mailto:`. _Aceite:_ testado em Android e iOS; popup bloqueado tratado.
 - [ ] **B11 API de orçamento.** `/api/orcamento`: Zod, honeypot, remontagem a partir do catálogo, limite por IP, e-mail (Resend/SMTP), sem persistência e sem logs com dados pessoais. _Aceite (testes):_ ids inválidos, payload grande, honeypot, limite, falha de provedor.
 
