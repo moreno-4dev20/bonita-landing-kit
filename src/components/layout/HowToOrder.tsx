@@ -2,7 +2,7 @@
 
 import { landingContent } from '@/content/landing';
 import { Reveal } from '@/components/ui/Reveal';
-import { Search, Plus, CheckCircle, MessageCircle } from 'lucide-react';
+import { Search, Plus, CheckCircle, MessageCircle, ChevronRight } from 'lucide-react';
 
 export function HowToOrder(): JSX.Element {
   const steps = landingContent.howToOrder.steps;
@@ -17,7 +17,7 @@ export function HowToOrder(): JSX.Element {
   return (
     <section
       id="como-pedir"
-      className="relative px-4 py-20 md:py-32 overflow-hidden"
+      className="relative px-4 py-20 md:py-32"
       style={{ backgroundColor: '#f6efe4' }}
     >
       {/* Background geometric pattern (subtle triangles) */}
@@ -50,107 +50,91 @@ export function HowToOrder(): JSX.Element {
           </Reveal>
         </div>
 
-        {/* Desktop/Tablet: Grid layout with connector line and cards */}
+        {/* Desktop/Tablet: Grid layout with cards */}
         <div className="hidden sm:block relative mb-20">
-          {/* Connector line - positioned behind circles, from center to center */}
-          <div
-            className="absolute hidden lg:block"
-            style={{
-              top: '64px',
-              left: 'calc(12.5% + 32px)',
-              right: 'calc(12.5% + 32px)',
-              height: '2px',
-              backgroundImage:
-                'repeating-linear-gradient(90deg, #f47b20, #f47b20 20px, transparent 20px, transparent 40px)',
-              opacity: 0.4,
-              pointerEvents: 'none',
-              zIndex: 5,
-            }}
-          />
-
-          <ol className="grid gap-8 grid-cols-2 lg:grid-cols-4 list-decimal list-inside">
+          <ol className="grid gap-8 md:gap-8 lg:gap-8 grid-cols-2 lg:grid-cols-4 list-decimal list-inside">
             {steps.map((step, i) => {
               const IconComponent = stepIcons[i]?.icon || Search;
               const isLastStep = i === steps.length - 1;
               const circleColor = isLastStep ? '#25d366' : '#c8102e';
+              const isNotLast = i < steps.length - 1;
 
               return (
-                <Reveal key={step.number} delay={i * 100} yOffset={30}>
-                  <li className="relative list-none">
-                    {/* White card wrapper */}
-                    <div
-                      className="bg-white rounded-[16px] shadow-sm p-6 h-full flex flex-col items-center text-center"
-                      style={{
-                        minHeight: '340px',
-                      }}
-                    >
-                      {/* Circle with icon and number badge */}
-                      <div className="mb-6 flex justify-center">
-                        <div className="relative inline-flex">
-                          {/* Number badge - solid orange background, opaque */}
-                          <div
-                            className="absolute -top-3 -right-3 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white z-20"
-                            style={{ backgroundColor: '#f47b20' }}
-                            aria-hidden="true"
-                          >
-                            {step.number}
-                          </div>
+                <div key={step.number}>
+                  <Reveal delay={i * 100} yOffset={30}>
+                    <li className="relative list-none h-full">
+                      {/* White card wrapper - height from content */}
+                      <div className="bg-white rounded-[16px] shadow-sm p-6 h-full flex flex-col items-center text-center">
+                        {/* Circle with icon and number badge */}
+                        <div className="mb-6 flex justify-center flex-shrink-0">
+                          <div className="relative inline-flex">
+                            {/* Number badge - solid orange background, opaque */}
+                            <div
+                              className="absolute -top-3 -right-3 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white z-20"
+                              style={{ backgroundColor: '#f47b20' }}
+                              aria-hidden="true"
+                            >
+                              {step.number}
+                            </div>
 
-                          {/* Main circle with icon */}
-                          <div
-                            className="relative w-16 h-16 rounded-full flex items-center justify-center text-white shadow-lg transition-transform duration-200 hover:scale-110 z-10"
-                            style={{ backgroundColor: circleColor }}
-                          >
-                            <IconComponent size={28} strokeWidth={1.5} aria-hidden="true" />
+                            {/* Main circle with icon - subtle shadow, no halo */}
+                            <div
+                              className="relative w-16 h-16 rounded-full flex items-center justify-center text-white transition-transform duration-200 hover:scale-110 z-10 flex-shrink-0"
+                              style={{
+                                backgroundColor: circleColor,
+                                boxShadow: '0 4px 12px rgba(0,0,0,0.12)',
+                              }}
+                            >
+                              <IconComponent size={28} strokeWidth={1.5} aria-hidden="true" />
+                            </div>
                           </div>
-
-                          {/* Cream ring to "cut" connector line */}
-                          <div
-                            className="absolute inset-0 rounded-full"
-                            style={{
-                              border: '6px solid #f6efe4',
-                              pointerEvents: 'none',
-                              zIndex: 15,
-                            }}
-                          />
                         </div>
+
+                        {/* Step title */}
+                        <h3 className="mb-3 text-lg font-bold text-bonita-ink">{step.title}</h3>
+
+                        {/* Step description */}
+                        <p className="text-[15px] md:text-base text-[#4a4a4a] leading-relaxed">
+                          {step.description}
+                        </p>
+
+                        {/* Semantic step counter for screen readers */}
+                        <span className="sr-only">
+                          Passo {step.number} de {steps.length}
+                        </span>
                       </div>
+                    </li>
+                  </Reveal>
 
-                      {/* Step title */}
-                      <h3 className="mb-3 text-lg font-bold text-bonita-ink">{step.title}</h3>
-
-                      {/* Step description */}
-                      <p className="text-[15px] md:text-base text-[#4a4a4a] leading-relaxed flex-grow">
-                        {step.description}
-                      </p>
-
-                      {/* Semantic step counter for screen readers */}
-                      <span className="sr-only">
-                        Passo {step.number} de {steps.length}
-                      </span>
+                  {/* Connector line and chevron in gap (desktop only, between cards) */}
+                  {isNotLast && (
+                    <div className="hidden lg:flex absolute top-8 left-full h-1 w-8 items-center justify-center -ml-4 pointer-events-none z-5">
+                      <div
+                        className="absolute w-full h-0.5"
+                        style={{
+                          backgroundColor: '#f47b20',
+                          opacity: 0.5,
+                        }}
+                      />
+                      <ChevronRight
+                        size={16}
+                        className="relative z-10"
+                        style={{
+                          color: '#f47b20',
+                          opacity: 0.5,
+                        }}
+                      />
                     </div>
-                  </li>
-                </Reveal>
+                  )}
+                </div>
               );
             })}
           </ol>
         </div>
 
-        {/* Mobile: Vertical timeline */}
+        {/* Mobile: Horizontal card layout */}
         <div className="sm:hidden relative mb-20">
-          {/* Vertical connector line on the left */}
-          <div
-            className="absolute left-7 top-0 bottom-0 w-0.5"
-            style={{
-              backgroundImage:
-                'repeating-linear-gradient(180deg, #f47b20, #f47b20 20px, transparent 20px, transparent 40px)',
-              opacity: 0.4,
-              zIndex: 5,
-              pointerEvents: 'none',
-            }}
-          />
-
-          <ol className="space-y-6 list-decimal list-inside">
+          <ol className="space-y-4 list-decimal list-inside">
             {steps.map((step, i) => {
               const IconComponent = stepIcons[i]?.icon || Search;
               const isLastStep = i === steps.length - 1;
@@ -159,38 +143,31 @@ export function HowToOrder(): JSX.Element {
               return (
                 <Reveal key={step.number} delay={i * 100} yOffset={30}>
                   <li className="relative list-none">
-                    <div className="flex gap-4">
-                      {/* Circle with icon and number badge */}
-                      <div className="relative flex-shrink-0">
+                    <div className="flex gap-4 overflow-visible">
+                      {/* Circle with icon and number badge - flex-shrink-0 to prevent cutting */}
+                      <div className="relative flex-shrink-0 overflow-visible">
                         <div
-                          className="relative w-14 h-14 rounded-full flex items-center justify-center text-white shadow-lg"
-                          style={{ backgroundColor: circleColor, zIndex: 10 }}
+                          className="relative w-14 h-14 rounded-full flex items-center justify-center text-white flex-shrink-0"
+                          style={{
+                            backgroundColor: circleColor,
+                            boxShadow: '0 4px 12px rgba(0,0,0,0.12)',
+                          }}
                         >
                           <IconComponent size={24} strokeWidth={1.5} aria-hidden="true" />
                         </div>
 
                         {/* Number badge - solid orange background */}
                         <div
-                          className="absolute -top-2 -right-2 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white"
-                          style={{ backgroundColor: '#f47b20', zIndex: 20 }}
+                          className="absolute -top-2 -right-2 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold text-white z-20"
+                          style={{ backgroundColor: '#f47b20' }}
                           aria-hidden="true"
                         >
                           {step.number}
                         </div>
-
-                        {/* Cream ring to "cut" connector line */}
-                        <div
-                          className="absolute inset-0 rounded-full"
-                          style={{
-                            border: '4px solid #f6efe4',
-                            pointerEvents: 'none',
-                            zIndex: 15,
-                          }}
-                        />
                       </div>
 
                       {/* Content */}
-                      <div className="flex-1 pt-1">
+                      <div className="flex-1 pt-1 text-left">
                         <h3 className="text-base font-bold text-bonita-ink mb-1">{step.title}</h3>
                         <p className="text-sm text-[#4a4a4a] leading-relaxed">{step.description}</p>
 
