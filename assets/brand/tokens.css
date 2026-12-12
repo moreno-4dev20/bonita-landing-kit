@@ -11,9 +11,15 @@
   --bonita-green-900: #1f3d00; /* títulos e fundos escuros */
   --bonita-green-100: #eaf4dc; /* fundos suaves */
   --bonita-red-700: #c40008; /* botões e textos vermelhos sobre claro */
+  --bonita-red-primary: #c8102e; /* redesign Como Pedir — ícones e destaque */
   --bonita-cream-100: #faf0e6; /* fundo dos rótulos */
+  --bonita-cream-bg: #f6efe4; /* redesign Como Pedir — fundo seção */
+  --bonita-orange-accent: #f47b20; /* redesign Como Pedir — linha conectora */
+  --bonita-teal-secondary: #0f8b7d; /* redesign Como Pedir — botão secundário */
   --bonita-ink: #1b1b1b; /* texto principal */
+  --bonita-ink-secondary: #4a4a4a; /* redesign Como Pedir — descrição passos */
   --bonita-white: #ffffff;
+  --bonita-whatsapp-green: #25d366; /* redesign Como Pedir — ícone WhatsApp */
 
   /* Decorativas (amostradas do catálogo/parede da loja) — NÃO usar para texto */
   --bonita-orange-500: #f0783c;
