@@ -1,6 +1,7 @@
 # 🚀 RESUMO OBJETIVO — O que fazer AGORA
 
 ## ✅ Já feito
+
 - Repositório no GitHub ✓
 - Importou no Vercel ✓
 - Adicionou 2 variáveis ✓
@@ -16,7 +17,7 @@
 ```
 1. Nome: NEXT_PUBLIC_SITE_URL
    Valor: https://pimentabonita.vercel.app
-   
+
 2. Nome: RESEND_API_KEY
    Valor: re_placeholder_temporario
 ```
@@ -34,6 +35,7 @@ Clique no botão **"Deploy"** na tela de Environment Variables.
 ## ✨ Resultado
 
 Depois de 30 segundos, seu site estará ao vivo em:
+
 ```
 https://pimentabonita.vercel.app
 ```
@@ -68,4 +70,3 @@ Quando conseguir a chave real de Resend:
 ---
 
 **Pronto? Comece pela AÇÃO 1!** 👆
-

@@ -1,6 +1,7 @@
 # 🎯 Encontrar e clicar em DEPLOY no Vercel
 
 ## ⚠️ Status atual
+
 - ❌ Projeto importado no Vercel: SIM
 - ❌ Variáveis adicionadas: SIM
 - ❌ DEPLOY FEITO: NÃO (ainda falta!)
@@ -37,6 +38,7 @@
 ```
 
 **Se você vê esta tela:**
+
 1. Role para BAIXO até o final da página
 2. Clique no botão grande **"DEPLOY"**
 3. Aguarde 30-60 segundos
@@ -95,4 +97,3 @@ https://pimentabonita.vercel.app
 2. Clique em "View Logs"
 3. Procure por "Error:" ou "failed"
 4. Cole o erro aqui e eu ajudo
-

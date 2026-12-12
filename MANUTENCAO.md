@@ -193,6 +193,7 @@ vercel inspect <deployment-id>
 ### Build falha: "Vulnerable Next.js version"
 
 **Solução:**
+
 ```bash
 pnpm update next@latest
 pnpm build
@@ -204,6 +205,7 @@ git push
 ### Build falha: Erro em products.json
 
 **Solução:**
+
 ```bash
 # Validar schema
 pnpm products:check
@@ -218,6 +220,7 @@ git push
 ### Site retorna 500
 
 **Passos:**
+
 1. Verificar logs: `vercel logs <url> --query 'level:error'`
 2. Se for em /api/orcamento: verificar rate-limit ou schema Zod
 3. Se for componente: verificar TypeScript
@@ -225,12 +228,14 @@ git push
 ### E-mail não chega
 
 **Checklist:**
+
 - [ ] `RESEND_API_KEY` está configurada em Vercel
 - [ ] `QUOTE_TO_EMAIL` está correto
 - [ ] `QUOTE_FROM_EMAIL` está verificado em Resend
 - [ ] Cliente tem WhatsApp preenchido corretamente
 
 **Debug:**
+
 ```bash
 # Ver últimos logs de API
 vercel logs bonita-landing-kit.vercel.app --query 'api/orcamento' --since 1h
@@ -242,6 +247,7 @@ vercel logs bonita-landing-kit.vercel.app --query 'api/orcamento' --since 1h
 ### Foto não aparece
 
 **Checklist:**
+
 1. Arquivo existe em `public/images/`? ✓
 2. Nome no `products.json` bate com arquivo? ✓
 3. Redeploy: `vercel redeploy`
@@ -270,6 +276,7 @@ vercel env rm RESEND_API_KEY
 ### Headers de segurança
 
 Já configurados em `next.config.ts`:
+
 - CSP (Content-Security-Policy)
 - X-Frame-Options: DENY
 - X-Content-Type-Options: nosniff
@@ -284,6 +291,7 @@ Já configurados em `next.config.ts`:
 ### Honeypot
 
 Campo `website` no formulário (escondido):
+
 - Se preenchido = bot
 - Request retorna 200 (fake success)
 - Email não é enviado
@@ -332,6 +340,7 @@ pnpm images:optimize
 ### Alertas úteis
 
 Configure em Vercel → Settings → Alerts:
+
 - Build Failure
 - Excessive Function Duration
 - Status Anomaly
@@ -353,6 +362,7 @@ vercel metrics
 ### GitHub Actions
 
 Já configurado:
+
 - Lint + typecheck em PR
 - Testes em PR
 - Deploy automático em merge para main
@@ -380,17 +390,16 @@ git push origin main
 
 ## 📞 Contatos e recursos
 
-| Item | Link |
-|------|------|
-| Vercel Dashboard | https://vercel.com/dashboard |
-| GitHub Repo | https://github.com/moreno-4dev20/bonita-landing-kit |
-| Resend Console | https://resend.com/api-keys |
-| Site Produção | https://bonita-landing-kit.vercel.app |
-| Logs Vercel | `vercel logs` (CLI) |
-| Docs Next.js | https://nextjs.org/docs |
+| Item             | Link                                                |
+| ---------------- | --------------------------------------------------- |
+| Vercel Dashboard | https://vercel.com/dashboard                        |
+| GitHub Repo      | https://github.com/moreno-4dev20/bonita-landing-kit |
+| Resend Console   | https://resend.com/api-keys                         |
+| Site Produção    | https://bonita-landing-kit.vercel.app               |
+| Logs Vercel      | `vercel logs` (CLI)                                 |
+| Docs Next.js     | https://nextjs.org/docs                             |
 
 ---
 
 **Versão:** 1.0.0  
 **Atualizado:** 2026-12-12
-

@@ -3,6 +3,7 @@
 ## Objetivo
 
 Publicar o site em domínio próprio com:
+
 - Domínio e DNS configurados (SPF/DKIM/DMARC para e-mail)
 - Deploy automático em Vercel (ou Netlify)
 - Variáveis de ambiente (Resend, emails)
@@ -14,21 +15,23 @@ Pedido real chega por WhatsApp e e-mail com a mesma referência.
 
 ## Decisões pendentes a resolver (D15, D2 parcial)
 
-| Decisão | Status | Impacto | Próximo passo |
-|---------|--------|---------|--------------|
-| **D15** Domínio do site e titular do cadastro | ⚠️ Aberto | Sem domínio, não dá publicar | Confirmar com Neto |
-| **D2** Domínio do remetente do e-mail | ⚠️ Parcial | Resend precisa de domínio verificado | Confirmar domínio |
-| **T1** Hospedagem | ⚠️ Aberto | Padrão: Vercel | Confirmar escolha |
-| **T2** Provedor de e-mail | ✅ Resend | Já integrado em B11 | Pronto |
+| Decisão                                       | Status     | Impacto                              | Próximo passo      |
+| --------------------------------------------- | ---------- | ------------------------------------ | ------------------ |
+| **D15** Domínio do site e titular do cadastro | ⚠️ Aberto  | Sem domínio, não dá publicar         | Confirmar com Neto |
+| **D2** Domínio do remetente do e-mail         | ⚠️ Parcial | Resend precisa de domínio verificado | Confirmar domínio  |
+| **T1** Hospedagem                             | ⚠️ Aberto  | Padrão: Vercel                       | Confirmar escolha  |
+| **T2** Provedor de e-mail                     | ✅ Resend  | Já integrado em B11                  | Pronto             |
 
 ## Plano de execução
 
 ### Fase 1: Decisões (blocante)
+
 - [ ] Confirmar domínio (D15) — ex: `pimentabonita.com.br`
 - [ ] Confirmar provedor hospedagem (T1) — Vercel recommended
 - [ ] Confirmar e-mail de remetente (D2) — ex: `orcamentos@pimentabonita.com.br`
 
 ### Fase 2: Configuração DNS e e-mail
+
 - [ ] Registrar domínio em registrador (GoDaddy, Namecheap, etc.)
 - [ ] Adicionar registros DNS:
   - `CNAME` para Vercel (apontar vercel.com)
@@ -37,6 +40,7 @@ Pedido real chega por WhatsApp e e-mail com a mesma referência.
 - [ ] Verificar domínio em Resend (adicionar CNAME verificação)
 
 ### Fase 3: Deploy
+
 - [ ] Criar conta Vercel e conectar repo GitHub
 - [ ] Configurar environment variables:
   - `RESEND_API_KEY` (gerar em console.resend.com)
@@ -46,6 +50,7 @@ Pedido real chega por WhatsApp e e-mail com a mesma referência.
 - [ ] Deploy automático em main branch
 
 ### Fase 4: Teste real
+
 - [ ] Teste completo de ponta a ponta:
   1. Navegar para site publicado
   2. Adicionar produtos à lista
@@ -59,6 +64,7 @@ Pedido real chega por WhatsApp e e-mail com a mesma referência.
 - [ ] Testar popup bloqueado (mostrar fallback mailto)
 
 ### Fase 5: Publicação
+
 - [ ] Atualizar `docs/08-decisoes` com escolhas finais
 - [ ] Marcar B18 como completa no backlog
 - [ ] Preparar handoff para B19 (guia do cliente)
@@ -75,4 +81,3 @@ Pedido real chega por WhatsApp e e-mail com a mesma referência.
 🔴 **D15 e D2** não estão definidas. Sem domínio, sem e-mail, não dá publicar.
 
 ## Próximo: confirmar decisões com Pedro/Neto
-

@@ -1,23 +1,30 @@
 /* Bonita Alimentos — design tokens (fonte da verdade). Mapear para o Tailwind/tema do projeto. */
 :root {
-  /* Marca — extraídas do manual do logo (PDF vetorial) */
+  /* Marca — cores oficiais do guia visual */
+  --bonita-red: #c8102e; /* vermelho primário — destaque, CTAs, badges */
+  --bonita-orange: #f47b20; /* laranja — fallback background, acentos */
+  --bonita-teal: #0f8b7d; /* verde-água — detalhes, destaques secundários */
+  --bonita-cream: #f6efe4; /* creme — fundo das seções claras, cards */
+  --bonita-wine: #6e1423; /* vinho do rótulo — texto escuro, hierarquia */
+
+  /* Marca — extraídas do manual do logo (PDF vetorial) — MANTIDAS PARA COMPATIBILIDADE */
   --bonita-green-700: #427802; /* verde da marca (texto "BONITA", folha escura) */
   --bonita-green-300: #99cc66; /* verde-claro (calota da pimenta) */
-  --bonita-red-600: #f3040a; /* vermelho da marca (somente gráficos e fundos com texto grande branco) */
+  --bonita-red-600: #f3040a; /* vermelho da marca antigo — SUBSTITUIR POR --bonita-red */
   --bonita-gray-700: #4d4d4d; /* "alimentos" */
   --bonita-gray-500: #666666;
 
-  /* Derivadas — criadas para acessibilidade e hierarquia (aprovar com o cliente) */
+  /* Derivadas — criadas para acessibilidade e hierarquia */
   --bonita-green-900: #1f3d00; /* títulos e fundos escuros */
   --bonita-green-100: #eaf4dc; /* fundos suaves */
-  --bonita-red-700: #c40008; /* botões e textos vermelhos sobre claro */
-  --bonita-cream-100: #faf0e6; /* fundo dos rótulos */
+  --bonita-red-700: #c40008; /* botões e textos vermelhos sobre claro — SUBSTITUIR POR --bonita-red */
+  --bonita-cream-100: #faf0e6; /* fundo dos rótulos — USAR --bonita-cream */
   --bonita-ink: #1b1b1b; /* texto principal */
   --bonita-white: #ffffff;
 
   /* Decorativas (amostradas do catálogo/parede da loja) — NÃO usar para texto */
-  --bonita-orange-500: #f0783c;
-  --bonita-teal-500: #0f9b72;
+  --bonita-orange-500: #f0783c; /* SUBSTITUIR POR --bonita-orange */
+  --bonita-teal-500: #0f9b72; /* SUBSTITUIR POR --bonita-teal */
 
   /* Tipografia */
   --font-heading: 'Alegreya Sans', system-ui, sans-serif; /* mesma família do logotipo (ExtraBold) */

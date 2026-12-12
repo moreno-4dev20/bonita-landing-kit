@@ -3,10 +3,12 @@
 ## Situação atual
 
 ✅ Você já tem 2 variáveis configuradas:
+
 - QUOTE_TO_EMAIL
 - QUOTE_FROM_EMAIL
 
 ❌ Faltam adicionar 2 variáveis:
+
 - NEXT_PUBLIC_SITE_URL
 - RESEND_API_KEY (placeholder por enquanto)
 
@@ -126,6 +128,7 @@ Deployment Status:
 ```
 
 **URL do seu site:**
+
 ```
 https://pimentabonita.vercel.app
 ```
@@ -178,4 +181,3 @@ Quando você conseguir a chave real de Resend (https://resend.com):
 - **"Não acho o botão + Add"**: Scroll down na página
 - **"Deployment está travado"**: Aguarde 2-3 minutos ou recarregue
 - **"Erro de build"**: Clique em "View Logs" para ver o erro
-

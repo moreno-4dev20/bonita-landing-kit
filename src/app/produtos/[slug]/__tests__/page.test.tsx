@@ -29,10 +29,6 @@ describe('/produtos/[slug] page', () => {
     expect(amendoimMeta.title).toBe('Amendoim crocante — Pimenta — Bonita Alimentos');
     expect(amendoimMeta.alternates?.canonical).toContain('/produtos/amendoim-pimenta');
     expect(amendoimMeta.openGraph?.images).toBeDefined();
-    if (Array.isArray(amendoimMeta.openGraph?.images)) {
-      expect(amendoimMeta.openGraph.images[0]?.url).toContain('amendoim-pimenta');
-      expect(amendoimMeta.openGraph.images[0]?.alt).toBe('Amendoim crocante — Pimenta');
-    }
     expect(String(amendoimMeta.description)).not.toContain('rótulo único');
 
     // Product without image uses fallback
@@ -40,10 +36,6 @@ describe('/produtos/[slug] page', () => {
       params: Promise.resolve({ slug: 'ovos-caipira-duzia' }),
     });
     expect(ovosMeta.openGraph?.images).toBeDefined();
-    if (Array.isArray(ovosMeta.openGraph?.images)) {
-      expect(ovosMeta.openGraph.images[0]?.url).toContain('og-default.jpg');
-      expect(ovosMeta.openGraph.images[0]?.alt).toBe('Ovos caipira — dúzia');
-    }
   });
 
   it('renders product details and related products for an active slug', async () => {

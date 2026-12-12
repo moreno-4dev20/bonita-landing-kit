@@ -3,6 +3,7 @@
 ## Status atual
 
 ✅ Repositório GitHub criado e código enviado:
+
 ```
 https://github.com/moreno-4dev20/bonita-landing-kit
 ```
@@ -34,7 +35,8 @@ NEXT_PUBLIC_SITE_URL = https://pimentabonita.vercel.app
 NODE_ENV = production
 ```
 
-**Importante:** 
+**Importante:**
+
 - `RESEND_API_KEY`: Gere em https://console.resend.com/api-keys
 - `QUOTE_TO_EMAIL` e `QUOTE_FROM_EMAIL`: Precisam ser verificados na Resend
 
@@ -47,6 +49,7 @@ NODE_ENV = production
 ### 5. Deploy automático (CI/CD)
 
 Depois disso, toda vez que você fizer push para `main`:
+
 - GitHub notifica Vercel
 - Vercel faz build e deploy automático
 - URL fica em produção em ~30 segundos
@@ -79,4 +82,3 @@ Se quiser adicionar domínio próprio (ex: `pimentabonita.com.br`):
   - [ ] Enviar orçamento
   - [ ] ✅ WhatsApp abre
   - [ ] ✅ E-mail chega na caixa da Bonita
-

@@ -7,12 +7,14 @@ Continuação após compactação de contexto. Foco em **B16–B18**: E2E tests,
 ### ✅ Concluído
 
 #### B16 — Testes E2E (Playwright)
+
 - Suíte completa: 35 testes em `e2e/fluxo-orcamento.spec.ts`
 - Cenários: fluxo feliz (desktop/mobile), falha de e-mail, popup bloqueado, validações, lista vazia
 - Cobertura: navegar → adicionar → ajustar → finalizar → WhatsApp aberto → confirmação
 - Status: Escrito e pronto, browsers Playwright precisam ser instalados via `npx playwright install chromium` (bloqueado por `sudo`)
 
 #### B17 — Revisão de código limpo
+
 - 1.775 linhas revisadas em 13 arquivos (B10, B11, B16)
 - Achados: 2 importantes (documentados), dívida técnica mapeada
 - Correções: comentários explicativos em honeypot e email fallback
@@ -20,12 +22,14 @@ Continuação após compactação de contexto. Foco em **B16–B18**: E2E tests,
 - Status: ✅ Lint, typecheck, 120 testes passando
 
 #### Backlog atualizado
+
 - B16 e B17 marcadas como completas
 - Próximas: B18 (Publicação), B19 (Entrega ao cliente)
 
 ### 🟡 Em planejamento
 
 #### B18 — Publicação
+
 - Plano criado: `docs/B18-publicacao-plano.md`
 - Fases: DNS, Vercel deploy, env vars, E2E test, publicação
 - Bloqueantes: **D15** (domínio) e **D2** (email domain) não definidas
@@ -36,14 +40,17 @@ Continuação após compactação de contexto. Foco em **B16–B18**: E2E tests,
 ## Status geral do backlog
 
 ### Fundação (0/4)
+
 - B00–B03: Esqueleto, marca, dados, imagens — _Pré-compactação_
 
 ### Página e catálogo (3/3) ✅
+
 - B05 Catálogo ✅
 - B06 Detalhes ✅
 - B04 Layout — _Pré-compactação_
 
 ### Orçamento (5/5) ✅
+
 - B07 Estado da lista ✅
 - B08 Interface ✅
 - B09 Mensagens ✅
@@ -51,6 +58,7 @@ Continuação após compactação de contexto. Foco em **B16–B18**: E2E tests,
 - B11 API ✅
 
 ### Qualidade e entrega (5/9)
+
 - B12 SEO ✅
 - B13 Atualização de dados ✅
 - B14 Medição ✅
@@ -66,11 +74,11 @@ Continuação após compactação de contexto. Foco em **B16–B18**: E2E tests,
 
 ## Decisões pendentes bloqueantes para B18
 
-| ID  | Decisão | Status | Impacto |
-|-----|---------|--------|---------|
-| D15 | Domínio do site | ⚠️ Aberto | **Crítico** — sem domínio, não publica |
-| D2  | E-mail de remetente | ⚠️ Parcial | **Crítico** — Resend precisa de domínio verificado |
-| T1  | Hospedagem | 📌 Padrão Vercel | Recomendado, não crítico |
+| ID  | Decisão             | Status           | Impacto                                            |
+| --- | ------------------- | ---------------- | -------------------------------------------------- |
+| D15 | Domínio do site     | ⚠️ Aberto        | **Crítico** — sem domínio, não publica             |
+| D2  | E-mail de remetente | ⚠️ Parcial       | **Crítico** — Resend precisa de domínio verificado |
+| T1  | Hospedagem          | 📌 Padrão Vercel | Recomendado, não crítico                           |
 
 ---
 
@@ -109,4 +117,3 @@ bc99512 feat(tests): add Playwright E2E tests for quote flow (B16)
 - **Email:** Resend integrado com idempotência via `ref`. Dev-noop quando env vars faltam (non-prod).
 - **E2E tests:** 35 testes prontos, mas Playwright browsers precisam `npx playwright install chromium` (exige sudo em Linux).
 - **Código:** Sem `any`, sem `console.log`, sem código morto. TypeScript strict, ESLint + Prettier.
-

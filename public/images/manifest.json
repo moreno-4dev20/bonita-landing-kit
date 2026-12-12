@@ -1,0 +1,137 @@
+{
+  "amendoim-bacon": {
+    "original": "amendoim-bacon.jpg",
+    "formats": {
+      "original": {
+        "size": 92109,
+        "path": "/images/amendoim-bacon.jpg"
+      }
+    }
+  },
+  "amendoim-caramelizado": {
+    "original": "amendoim-caramelizado.jpg",
+    "formats": {
+      "original": {
+        "size": 88909,
+        "path": "/images/amendoim-caramelizado.jpg"
+      }
+    }
+  },
+  "amendoim-cebola-e-salsa": {
+    "original": "amendoim-cebola-e-salsa.jpg",
+    "formats": {
+      "original": {
+        "size": 96123,
+        "path": "/images/amendoim-cebola-e-salsa.jpg"
+      }
+    }
+  },
+  "amendoim-churrasco": {
+    "original": "amendoim-churrasco.jpg",
+    "formats": {
+      "original": {
+        "size": 92120,
+        "path": "/images/amendoim-churrasco.jpg"
+      }
+    }
+  },
+  "amendoim-com-pele": {
+    "original": "amendoim-com-pele.jpg",
+    "formats": {
+      "original": {
+        "size": 101356,
+        "path": "/images/amendoim-com-pele.jpg"
+      }
+    }
+  },
+  "amendoim-pimenta": {
+    "original": "amendoim-pimenta.jpg",
+    "formats": {
+      "original": {
+        "size": 98223,
+        "path": "/images/amendoim-pimenta.jpg"
+      }
+    }
+  },
+  "amendoim-sem-pele": {
+    "original": "amendoim-sem-pele.jpg",
+    "formats": {
+      "original": {
+        "size": 77012,
+        "path": "/images/amendoim-sem-pele.jpg"
+      }
+    }
+  },
+  "amendoim-tradicional": {
+    "original": "amendoim-tradicional.jpg",
+    "formats": {
+      "original": {
+        "size": 71236,
+        "path": "/images/amendoim-tradicional.jpg"
+      }
+    }
+  },
+  "batata-vinagrete": {
+    "original": "batata-vinagrete.jpg",
+    "formats": {
+      "original": {
+        "size": 138399,
+        "path": "/images/batata-vinagrete.jpg"
+      }
+    }
+  },
+  "cebola-vinagrete": {
+    "original": "cebola-vinagrete.jpg",
+    "formats": {
+      "original": {
+        "size": 115057,
+        "path": "/images/cebola-vinagrete.jpg"
+      }
+    }
+  },
+  "jilo-vinagrete": {
+    "original": "jilo-vinagrete.jpg",
+    "formats": {
+      "original": {
+        "size": 137328,
+        "path": "/images/jilo-vinagrete.jpg"
+      }
+    }
+  },
+  "linguica-calabresa-vinagrete": {
+    "original": "linguica-calabresa-vinagrete.jpg",
+    "formats": {
+      "original": {
+        "size": 133560,
+        "path": "/images/linguica-calabresa-vinagrete.jpg"
+      }
+    }
+  },
+  "ovos-caipira": {
+    "original": "ovos-caipira.jpg",
+    "formats": {
+      "original": {
+        "size": 145194,
+        "path": "/images/ovos-caipira.jpg"
+      }
+    }
+  },
+  "ovos-codorna": {
+    "original": "ovos-codorna.jpg",
+    "formats": {
+      "original": {
+        "size": 156852,
+        "path": "/images/ovos-codorna.jpg"
+      }
+    }
+  },
+  "salsicha-vinagrete": {
+    "original": "salsicha-vinagrete.jpg",
+    "formats": {
+      "original": {
+        "size": 140666,
+        "path": "/images/salsicha-vinagrete.jpg"
+      }
+    }
+  }
+}

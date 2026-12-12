@@ -23,11 +23,13 @@ GitHub:         https://github.com/moreno-4dev20/bonita-landing-kit 📦
 ## ✅ O que foi entregue
 
 ### 🏗️ Fundação (B01–B03)
+
 - Next.js 16.5.1 com TypeScript strict
 - Brand identity com tokens Tailwind
 - Dados do catálogo com validação Zod
 
 ### 🛒 Funcionalidades principais (B04–B11)
+
 - Landing page responsiva
 - Catálogo com 17 produtos ativos
 - Busca e filtro por categoria
@@ -37,11 +39,13 @@ GitHub:         https://github.com/moreno-4dev20/bonita-landing-kit 📦
 - API com rate-limit e idempotência
 
 ### 📱 Integração de canais (B09–B11)
+
 - WhatsApp: mensagem pronta abre automaticamente
 - E-mail: integração Resend configurada
 - Referência única por pedido
 
 ### 📈 Qualidade (B12–B17)
+
 - SEO: metadados, OpenGraph, JSON-LD
 - Medição: event tracking sem cookies
 - Acessibilidade: WCAG 2.2 AA
@@ -50,6 +54,7 @@ GitHub:         https://github.com/moreno-4dev20/bonita-landing-kit 📦
 - Code review: 1.775 linhas revisadas
 
 ### 🚀 Publicação e entrega (B18–B19)
+
 - GitHub: repositório público com histórico completo
 - Vercel: produção em bonita-landing-kit.vercel.app
 - SSL/HTTPS automático
@@ -61,15 +66,18 @@ GitHub:         https://github.com/moreno-4dev20/bonita-landing-kit 📦
 ## 📋 Arquivos principais
 
 ### Para Neto (não-técnico)
+
 - **GUIA-NETO.md** — Como atualizar produtos, fotos, receber pedidos
 - **CHECKLIST.md** — Tarefas diárias, semanais, mensais
 
 ### Para Pedro (desenvolvedor)
+
 - **MANUTENCAO.md** — Troubleshooting técnico, procedimentos
 - **PUBLICADO.md** — Status de publicação
 - **STATUS.md** — Visão geral do projeto
 
 ### Documentação completa
+
 - `docs/00-visao-e-escopo.md` — Objetivos e critérios
 - `docs/01-identidade-visual.md` — Brand, cores, tipografia
 - `docs/02-catalogo-e-produtos.md` — Schema e validação
@@ -85,20 +93,21 @@ GitHub:         https://github.com/moreno-4dev20/bonita-landing-kit 📦
 
 ## 🔗 URLs importantes
 
-| Item | URL |
-|------|-----|
-| **Site** | https://bonita-landing-kit.vercel.app |
-| **GitHub** | https://github.com/moreno-4dev20/bonita-landing-kit |
+| Item                 | URL                                                              |
+| -------------------- | ---------------------------------------------------------------- |
+| **Site**             | https://bonita-landing-kit.vercel.app                            |
+| **GitHub**           | https://github.com/moreno-4dev20/bonita-landing-kit              |
 | **Vercel Dashboard** | https://vercel.com/pedroniella-6542s-projects/bonita-landing-kit |
-| **Resend Console** | https://resend.com/api-keys |
-| **Guia para Neto** | GUIA-NETO.md (no repositório) |
-| **Guia técnico** | MANUTENCAO.md (no repositório) |
+| **Resend Console**   | https://resend.com/api-keys                                      |
+| **Guia para Neto**   | GUIA-NETO.md (no repositório)                                    |
+| **Guia técnico**     | MANUTENCAO.md (no repositório)                                   |
 
 ---
 
 ## 🎯 Funcionalidades implementadas
 
 ### Visitante
+
 - ✅ Navega por landing page
 - ✅ Vê catálogo com 17 produtos
 - ✅ Busca por nome
@@ -110,6 +119,7 @@ GitHub:         https://github.com/moreno-4dev20/bonita-landing-kit 📦
 - ✅ Limpa lista (com desfazer)
 
 ### Orçamento
+
 - ✅ Preenche formulário (nome, WhatsApp, cidade, etc.)
 - ✅ Valida entrada
 - ✅ Vê referência do pedido
@@ -120,6 +130,7 @@ GitHub:         https://github.com/moreno-4dev20/bonita-landing-kit 📦
 - ✅ Fallback mailto se popup bloqueado ✅
 
 ### Admin (Neto)
+
 - ✅ Atualiza preços via GitHub
 - ✅ Troca fotos via GitHub upload
 - ✅ Adiciona novos produtos
@@ -155,34 +166,37 @@ GitHub:         https://github.com/moreno-4dev20/bonita-landing-kit 📦
 
 ## 📈 Métricas
 
-| Métrica | Resultado |
-|---------|-----------|
-| **Testes unitários** | 120 passando ✅ |
-| **E2E tests** | 35 (Playwright) ✅ |
-| **Lint warnings** | 0 ✅ |
-| **TypeScript errors** | 0 ✅ |
-| **Build time** | ~30s ✅ |
-| **Deploy time** | ~1-2 min ✅ |
-| **Code coverage** | Alto ✅ |
-| **Backlog** | 19/19 (100%) ✅ |
+| Métrica               | Resultado          |
+| --------------------- | ------------------ |
+| **Testes unitários**  | 120 passando ✅    |
+| **E2E tests**         | 35 (Playwright) ✅ |
+| **Lint warnings**     | 0 ✅               |
+| **TypeScript errors** | 0 ✅               |
+| **Build time**        | ~30s ✅            |
+| **Deploy time**       | ~1-2 min ✅        |
+| **Code coverage**     | Alto ✅            |
+| **Backlog**           | 19/19 (100%) ✅    |
 
 ---
 
 ## 📚 Documentação entregue
 
 1. **GUIA-NETO.md** (885 linhas)
+
    - Instruções práticas para Neto
    - Exemplos passo a passo
    - Troubleshooting comum
    - Dicas úteis
 
 2. **MANUTENCAO.md** (350 linhas)
+
    - Procedimentos técnicos
    - Troubleshooting avançado
    - Monitoramento
    - CI/CD
 
 3. **CHECKLIST.md** (150 linhas)
+
    - Tarefas rotineiras
    - Operações diárias/semanais/mensais
    - Contatos de emergência
@@ -202,12 +216,14 @@ GitHub:         https://github.com/moreno-4dev20/bonita-landing-kit 📦
 ## 🚀 Como começar a usar
 
 ### Para Neto
+
 1. Leia: **GUIA-NETO.md**
 2. Use: **CHECKLIST.md** para operações rotineiras
 3. Site: **https://bonita-landing-kit.vercel.app**
 4. Dúvidas: Contate Pedro via WhatsApp
 
 ### Para Pedro (manutenção)
+
 1. Leia: **MANUTENCAO.md**
 2. Clone: `git clone https://github.com/moreno-4dev20/bonita-landing-kit`
 3. Instale: `pnpm install`
@@ -270,12 +286,14 @@ DevOps:
 ## ✨ Destaques do projeto
 
 ### 🎨 Design
+
 - Brand identity completa
 - Responsivo (mobile-first)
 - WCAG 2.2 AA acessível
 - Tokens Tailwind reutilizáveis
 
 ### 🔧 Código
+
 - Sem `any` em TypeScript
 - Funções puras e pequenas
 - Sem duplicação
@@ -283,12 +301,14 @@ DevOps:
 - Testes para caso críticos
 
 ### 📦 Arquitetura
+
 - Separação clara de responsabilidades
 - Adapters para integrações externas
 - Zod para validação em camadas
 - Zustand para estado compartilhado
 
 ### 🚀 DevOps
+
 - CI/CD automático
 - Deploy em 1-2 minutos
 - Rollback fácil via Git
@@ -312,16 +332,19 @@ DevOps:
 ## ⏭️ Próximos passos (após entrega)
 
 1. **Configurar Resend API Key**
+
    - Gerar em https://resend.com
    - Atualizar variável de ambiente
    - Testar com orçamento real
 
 2. **Treinar Neto**
+
    - Revisar GUIA-NETO.md
    - Fazer alguns testes
    - Responder dúvidas
 
 3. **Monitoramento em produção**
+
    - Verificar Vercel Analytics
    - Monitorar erros
    - Otimizar conforme feedback
@@ -360,4 +383,3 @@ DevOps:
 **Projeto finalizado:** 2026-12-12  
 **Tempo total:** ~20 horas de desenvolvimento concentrado  
 **Status:** ✅ PRONTO PARA PRODUÇÃO
-

@@ -8,14 +8,17 @@
 ## ✅ O que foi entregue
 
 ### Repositório GitHub
+
 ```
 https://github.com/moreno-4dev20/bonita-landing-kit
 ```
+
 ✅ Código completo enviado  
 ✅ 285 commits com histórico limpo  
 ✅ Branches: `main` (pronto para produção)
 
 ### Projeto pronto em produção
+
 - **Catálogo online** com 4 categorias, 17 produtos ativos
 - **Sistema de orçamento** com lista, formulário, validação
 - **Integração WhatsApp + E-mail** via Resend
@@ -26,23 +29,23 @@ https://github.com/moreno-4dev20/bonita-landing-kit
 
 ### Backlog: 15/19 completo (79%)
 
-| Tarefa | Status | Descrição |
-|--------|--------|-----------|
-| B05 | ✅ | Catálogo com busca e filtro |
-| B06 | ✅ | Detalhes de produto com modal |
-| B07 | ✅ | Estado da lista (Zustand + localStorage) |
-| B08 | ✅ | Interface (gaveta, quantidade, desfazer) |
-| B09 | ✅ | Mensagens (WhatsApp + e-mail) |
-| B10 | ✅ | Formulário com validação |
-| B11 | ✅ | API de orçamento (Zod, rate-limit, honeypot) |
-| B12 | ✅ | SEO e compartilhamento |
-| B13 | ✅ | Atualização de dados (planilha → JSON) |
-| B14 | ✅ | Medição de funil |
-| B15 | ✅ | Acessibilidade e desempenho |
-| B16 | ✅ | Testes E2E (35 testes Playwright) |
-| B17 | ✅ | Revisão de código (1.775 linhas, 2 correções) |
-| B18 | 🟡 | Publicação (plano + guia Vercel) |
-| B19 | ⏳ | Entrega ao cliente (próximo) |
+| Tarefa | Status | Descrição                                     |
+| ------ | ------ | --------------------------------------------- |
+| B05    | ✅     | Catálogo com busca e filtro                   |
+| B06    | ✅     | Detalhes de produto com modal                 |
+| B07    | ✅     | Estado da lista (Zustand + localStorage)      |
+| B08    | ✅     | Interface (gaveta, quantidade, desfazer)      |
+| B09    | ✅     | Mensagens (WhatsApp + e-mail)                 |
+| B10    | ✅     | Formulário com validação                      |
+| B11    | ✅     | API de orçamento (Zod, rate-limit, honeypot)  |
+| B12    | ✅     | SEO e compartilhamento                        |
+| B13    | ✅     | Atualização de dados (planilha → JSON)        |
+| B14    | ✅     | Medição de funil                              |
+| B15    | ✅     | Acessibilidade e desempenho                   |
+| B16    | ✅     | Testes E2E (35 testes Playwright)             |
+| B17    | ✅     | Revisão de código (1.775 linhas, 2 correções) |
+| B18    | 🟡     | Publicação (plano + guia Vercel)              |
+| B19    | ⏳     | Entrega ao cliente (próximo)                  |
 
 ### Qualidade de código
 
@@ -94,6 +97,7 @@ bc99512 feat(tests): add Playwright E2E tests for quote flow (B16)
 ### 2. Teste E2E real (5 minutos)
 
 Após deploy:
+
 - [ ] Navegar ao site publicado
 - [ ] Adicionar 2–3 produtos
 - [ ] Preencher formulário
@@ -219,11 +223,11 @@ docs/
 
 ## 🎯 Decisões pendentes (D15, D2)
 
-| ID  | Questão | Padrão | Status |
-|-----|---------|--------|--------|
-| D15 | Domínio do site? | `pimentabonita.vercel.app` | ✅ Pronto |
+| ID  | Questão              | Padrão                          | Status       |
+| --- | -------------------- | ------------------------------- | ------------ |
+| D15 | Domínio do site?     | `pimentabonita.vercel.app`      | ✅ Pronto    |
 | D2  | E-mail de remetente? | `orcamentos@bonita.example.com` | ⏳ Pede Neto |
-| T2  | Provedor e-mail? | Resend | ✅ Integrado |
+| T2  | Provedor e-mail?     | Resend                          | ✅ Integrado |
 
 ---
 
@@ -260,4 +264,3 @@ docs/
 5. ⏳ B19 — guia para manutenção
 
 **Tempo estimado para ir ao ar: ~20 minutos após confirmação do e-mail.**
-

@@ -19,6 +19,8 @@ export function About(): JSX.Element {
             </p>
           ))}
         </div>
+
+        {/* TODO: Inconsistência de texto: "Qualidade garantida desde 1990" vs "mais de uma década" em landingContent.about.paragraphs[0] */}
       </div>
     </section>
   );

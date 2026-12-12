@@ -16,26 +16,28 @@ Dashboard:  https://vercel.com/pedroniella-6542s-projects/bonita-landing-kit
 
 ## ✅ Deploy Status
 
-| Item | Status |
-|------|--------|
-| **HTTP Status** | 200 OK ✅ |
-| **SSL/HTTPS** | Ativo (automático) ✅ |
-| **Framework** | Next.js 16.5.1 ✅ |
-| **Build** | Sucesso (30.8s) ✅ |
-| **Environment Vars** | 4/4 configuradas ✅ |
-| **Cache** | CDN Vercel ✅ |
-| **Performance** | Age: 81s (cached) ✅ |
+| Item                 | Status                |
+| -------------------- | --------------------- |
+| **HTTP Status**      | 200 OK ✅             |
+| **SSL/HTTPS**        | Ativo (automático) ✅ |
+| **Framework**        | Next.js 16.5.1 ✅     |
+| **Build**            | Sucesso (30.8s) ✅    |
+| **Environment Vars** | 4/4 configuradas ✅   |
+| **Cache**            | CDN Vercel ✅         |
+| **Performance**      | Age: 81s (cached) ✅  |
 
 ---
 
 ## 📋 O que está funcionando
 
 ### Landing Page
+
 - ✅ Homepage com brand identity
 - ✅ Seções: hero, categorias, destaques, como pedir, sobre, contato
 - ✅ Footer com links legais
 
 ### Catálogo
+
 - ✅ Busca por produto
 - ✅ Filtro por categoria (4 categorias)
 - ✅ Grade responsiva (mobile + desktop)
@@ -43,12 +45,14 @@ Dashboard:  https://vercel.com/pedroniella-6542s-projects/bonita-landing-kit
 - ✅ Modal quick view
 
 ### Detalhes do Produto
+
 - ✅ Página SSG por produto
 - ✅ Ingredientes e informação nutricional
 - ✅ Produtos relacionados
 - ✅ Metadados OpenGraph (compartilhamento)
 
 ### Sistema de Orçamento
+
 - ✅ Adicionar/remover produtos
 - ✅ Ajustar quantidade (1-99)
 - ✅ Drawer persistente
@@ -56,6 +60,7 @@ Dashboard:  https://vercel.com/pedroniella-6542s-projects/bonita-landing-kit
 - ✅ Formulário validado
 
 ### Envio de Orçamento
+
 - ✅ WhatsApp: abre com mensagem pronta
 - ✅ Referência única por pedido
 - ✅ Validação de honeypot
@@ -64,12 +69,14 @@ Dashboard:  https://vercel.com/pedroniella-6542s-projects/bonita-landing-kit
 - ✅ Fallback mailto se popup bloqueado
 
 ### E-mail
+
 - ⚠️ Integração Resend configurada (placeholder API key)
 - ⚠️ Aguardando chave real para funcionar
 - ✅ Estrutura de templates pronta
 - ✅ Suporte a cópia para cliente
 
 ### SEO & Metadados
+
 - ✅ Title, description, keywords
 - ✅ Open Graph (WhatsApp preview)
 - ✅ Sitemap.xml
@@ -78,11 +85,13 @@ Dashboard:  https://vercel.com/pedroniella-6542s-projects/bonita-landing-kit
 - ✅ Página /privacidade
 
 ### Medição & Analytics
+
 - ✅ Event tracking (sem cookies)
 - ✅ Funil: visualizar → adicionar → finalizar → enviar
 - ✅ Sem dados pessoais nos logs
 
 ### Acessibilidade
+
 - ✅ WCAG 2.2 AA
 - ✅ Sem `any` em TypeScript
 - ✅ Teclado navegável
@@ -90,6 +99,7 @@ Dashboard:  https://vercel.com/pedroniella-6542s-projects/bonita-landing-kit
 - ✅ Contraste AA em todos elementos
 
 ### Performance
+
 - ✅ Core Web Vitals otimizados
 - ✅ Imagens WebP/AVIF responsivas
 - ✅ CSS-in-JS com Tailwind
@@ -119,23 +129,23 @@ Dashboard:  https://vercel.com/pedroniella-6542s-projects/bonita-landing-kit
 
 ## 📊 Backlog Final
 
-| ID | Tarefa | Status | Notas |
-|----|--------|--------|-------|
-| B05 | Catálogo | ✅ | Busca, filtro, grid |
-| B06 | Detalhes | ✅ | SSG, modal, relacionados |
-| B07 | Estado lista | ✅ | Zustand + localStorage |
-| B08 | Interface | ✅ | Drawer, quantidade, desfazer |
-| B09 | Mensagens | ✅ | WhatsApp + e-mail |
-| B10 | Formulário | ✅ | Validação, honeypot |
-| B11 | API | ✅ | Rate limit, idempotência |
-| B12 | SEO | ✅ | Metadados, OpenGraph |
-| B13 | Atualização | ✅ | Script de importação |
-| B14 | Medição | ✅ | Event tracking |
-| B15 | Acessibilidade | ✅ | WCAG AA |
-| B16 | E2E tests | ✅ | 35 testes Playwright |
-| B17 | Code review | ✅ | 1.775 linhas revisadas |
-| B18 | Publicação | ✅ | GitHub + Vercel |
-| B19 | Entrega | ⏳ | Guia para manutenção |
+| ID  | Tarefa         | Status | Notas                        |
+| --- | -------------- | ------ | ---------------------------- |
+| B05 | Catálogo       | ✅     | Busca, filtro, grid          |
+| B06 | Detalhes       | ✅     | SSG, modal, relacionados     |
+| B07 | Estado lista   | ✅     | Zustand + localStorage       |
+| B08 | Interface      | ✅     | Drawer, quantidade, desfazer |
+| B09 | Mensagens      | ✅     | WhatsApp + e-mail            |
+| B10 | Formulário     | ✅     | Validação, honeypot          |
+| B11 | API            | ✅     | Rate limit, idempotência     |
+| B12 | SEO            | ✅     | Metadados, OpenGraph         |
+| B13 | Atualização    | ✅     | Script de importação         |
+| B14 | Medição        | ✅     | Event tracking               |
+| B15 | Acessibilidade | ✅     | WCAG AA                      |
+| B16 | E2E tests      | ✅     | 35 testes Playwright         |
+| B17 | Code review    | ✅     | 1.775 linhas revisadas       |
+| B18 | Publicação     | ✅     | GitHub + Vercel              |
+| B19 | Entrega        | ⏳     | Guia para manutenção         |
 
 **Progresso:** 14/15 (93%) ✅
 
@@ -158,16 +168,19 @@ Dashboard:  https://vercel.com/pedroniella-6542s-projects/bonita-landing-kit
 ## 📈 Próximos passos
 
 ### Imediato (hoje)
+
 1. **Resend API Key**: Gerar em https://resend.com
 2. **Atualizar env var**: `vercel env add RESEND_API_KEY`
 3. **Teste real**: Enviar orçamento e verificar e-mail
 
 ### Curto prazo (esta semana)
+
 1. **B19 — Guia de manutenção** para Neto
 2. **Domínio personalizado** (se necessário)
 3. **Teste com tráfego real**
 
 ### Médio prazo (próximas semanas)
+
 1. Ajustes baseados em feedback
 2. Monitoramento de performance
 3. Otimizações conforme necessário
@@ -196,4 +209,3 @@ Dashboard:  https://vercel.com/pedroniella-6542s-projects/bonita-landing-kit
 - ✅ Performance otimizada
 
 **Site está ao vivo e pronto para receber pedidos!** 🎉
-

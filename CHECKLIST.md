@@ -51,22 +51,26 @@ _Use este checklist para manutenção regular_
 ## 🚨 Se algo der errado
 
 ### Site fora do ar?
+
 1. Acesse: https://bonita-landing-kit.vercel.app
 2. Aguarde 30 segundos (pode estar atualizando)
 3. Se persistir: Contate Pedro via WhatsApp
 
 ### Orçamento não chegou?
+
 1. Verifique WhatsApp (cliente pode ter bloqueado pop-up)
 2. Verifique e-mail (spam folder?)
 3. Orçamento aparece no site? (referência?)
 4. Se persistir: Contate Pedro
 
 ### Foto não aparece?
+
 1. Recarregue página (Ctrl+F5)
 2. Aguarde 2 minutos (site atualiza)
 3. Se persistir: Contate Pedro
 
 ### Preço não atualizou?
+
 1. Verifique se salvou em GitHub
 2. Aguarde 2-5 minutos
 3. Recarregue página (Ctrl+F5)
@@ -77,18 +81,21 @@ _Use este checklist para manutenção regular_
 ## 📝 Atualizar Produtos — Resumo Rápido
 
 ### Mudar preço:
+
 1. GitHub → `data/products.json`
 2. Altere `preco_centavos`
 3. Commit
 4. Aguarde 2 minutos ✓
 
 ### Trocar foto:
+
 1. GitHub → `public/images/`
 2. Upload nova foto
 3. Commit
 4. Aguarde 2 minutos ✓
 
 ### Adicionar produto:
+
 1. GitHub → `data/products.json`
 2. Adicione objeto com todos os campos
 3. GitHub → `public/images/`
@@ -100,12 +107,12 @@ _Use este checklist para manutenção regular_
 
 ## 📞 Contatos
 
-| Situação | Ação |
-|----------|------|
-| Site fora do ar | Contatar Pedro (WhatsApp) |
-| Dúvida sobre atualizar | Ler GUIA-NETO.md ou contatar Pedro |
-| Problemas técnicos | Contatar Pedro (WhatsApp + screenshot) |
-| Novas funcionalidades | Contatar Pedro |
+| Situação               | Ação                                   |
+| ---------------------- | -------------------------------------- |
+| Site fora do ar        | Contatar Pedro (WhatsApp)              |
+| Dúvida sobre atualizar | Ler GUIA-NETO.md ou contatar Pedro     |
+| Problemas técnicos     | Contatar Pedro (WhatsApp + screenshot) |
+| Novas funcionalidades  | Contatar Pedro                         |
 
 ---
 
@@ -130,4 +137,3 @@ _Use este checklist para manutenção regular_
 
 **Última atualização:** 2026-12-12  
 **Versão:** 1.0.0
-
