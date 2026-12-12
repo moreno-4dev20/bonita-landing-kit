@@ -1,8 +1,16 @@
-import { getActiveProducts } from '@/lib/products';
-import { quoteApiSchema } from '@/features/quote/schema';
-import { buildEmail } from '@/features/quote/messages';
-import type { QuoteOrderItem } from '@/features/quote/messages';
 import type { NextRequest } from 'next/server';
+import { getActiveProducts, getCategories } from '@/lib/products';
+import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
+import { sendQuoteEmails } from '@/lib/email';
+import { quoteApiSchema } from '@/features/quote/schema';
+import { buildEmail, type QuoteOrderItem } from '@/features/quote/messages';
+import { generateOrderReference } from '@/features/quote/reference';
+
+const MAX_PAYLOAD_BYTES = 20 * 1024;
+const IDEMPOTENCY_TTL_MS = 10 * 60 * 1000;
+const MAX_IDEMPOTENCY_ENTRIES = 500;
+
+const processedRefs = new Map<string, number>();
 
 interface ApiResponse {
   ok: boolean;
@@ -10,104 +18,104 @@ interface ApiResponse {
   code?: string;
 }
 
-interface RateLimitResult {
-  allowed: boolean;
-  remaining: number;
-  resetAt: number;
+function jsonResponse(body: ApiResponse, status: number, extraHeaders?: HeadersInit): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      'Content-Type': 'application/json',
+      ...extraHeaders,
+    },
+  });
 }
 
-// In-memory rate limit store (reset on deploy; for production, use Redis)
-const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
-
-function getClientIp(request: NextRequest): string {
-  const forwarded = request.headers.get('x-forwarded-for');
-  if (forwarded) {
-    return forwarded.split(',')[0].trim();
+function hasProcessedRef(ref: string, now = Date.now()): boolean {
+  const expiresAt = processedRefs.get(ref);
+  if (expiresAt === undefined) {
+    return false;
   }
-  return request.headers.get('x-real-ip') ?? '127.0.0.1';
+  if (now > expiresAt) {
+    processedRefs.delete(ref);
+    return false;
+  }
+  return true;
 }
 
-function checkRateLimit(ip: string, maxRequests = 5, windowMs = 600000): RateLimitResult {
-  const now = Date.now();
-  const record = rateLimitStore.get(ip);
-
-  if (!record || now > record.resetAt) {
-    const resetAt = now + windowMs;
-    rateLimitStore.set(ip, { count: 1, resetAt });
-    return { allowed: true, remaining: maxRequests - 1, resetAt };
+function markProcessedRef(ref: string, now = Date.now()): void {
+  if (processedRefs.size >= MAX_IDEMPOTENCY_ENTRIES) {
+    for (const [key, expiresAt] of processedRefs.entries()) {
+      if (now > expiresAt) {
+        processedRefs.delete(key);
+      }
+    }
   }
+  processedRefs.set(ref, now + IDEMPOTENCY_TTL_MS);
+}
 
-  if (record.count >= maxRequests) {
-    return { allowed: false, remaining: 0, resetAt: record.resetAt };
+export function resetProcessedQuoteRefs(): void {
+  processedRefs.clear();
+}
+
+async function readRawBody(request: NextRequest): Promise<string> {
+  if (typeof request.text === 'function') {
+    return request.text();
   }
-
-  record.count += 1;
-  return { allowed: true, remaining: maxRequests - record.count, resetAt: record.resetAt };
+  const parsed = await request.json();
+  return JSON.stringify(parsed);
 }
 
 export async function POST(request: NextRequest): Promise<Response> {
   try {
-    // Rate limit by IP
-    const ip = getClientIp(request);
-    const rateLimit = checkRateLimit(ip, 5, 600000); // 5 requests per 10 minutes
+    const ip = getClientIp(request.headers);
+    const rateLimit = checkRateLimit(ip);
 
     if (!rateLimit.allowed) {
-      return new Response(JSON.stringify({ ok: false, code: 'RATE_LIMITED' } as ApiResponse), {
-        status: 429,
-        headers: {
-          'Content-Type': 'application/json',
-          'Retry-After': String(Math.ceil((rateLimit.resetAt - Date.now()) / 1000)),
-        },
+      const retryAfterSeconds = Math.max(1, Math.ceil((rateLimit.resetAt - Date.now()) / 1000));
+      return jsonResponse({ ok: false, code: 'RATE_LIMITED' }, 429, {
+        'Retry-After': String(retryAfterSeconds),
       });
     }
 
-    // Parse JSON
+    let rawBody: string;
+    try {
+      rawBody = await readRawBody(request);
+    } catch {
+      return jsonResponse({ ok: false, code: 'INVALID_JSON' }, 400);
+    }
+
+    if (Buffer.byteLength(rawBody, 'utf8') > MAX_PAYLOAD_BYTES) {
+      return jsonResponse({ ok: false, code: 'PAYLOAD_TOO_LARGE' }, 413);
+    }
+
     let payload: unknown;
     try {
-      payload = await request.json();
+      payload = JSON.parse(rawBody);
     } catch {
-      return new Response(JSON.stringify({ ok: false, code: 'INVALID_JSON' } as ApiResponse), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' },
-      });
+      return jsonResponse({ ok: false, code: 'INVALID_JSON' }, 400);
     }
 
-    // Validate payload size (max 20 KB)
-    const payloadSize = JSON.stringify(payload).length;
-    if (payloadSize > 20480) {
-      return new Response(JSON.stringify({ ok: false, code: 'PAYLOAD_TOO_LARGE' } as ApiResponse), {
-        status: 413,
-        headers: { 'Content-Type': 'application/json' },
-      });
-    }
-
-    // Validate schema
     const parsed = quoteApiSchema.safeParse(payload);
     if (!parsed.success) {
-      return new Response(JSON.stringify({ ok: false, code: 'VALIDATION_ERROR' } as ApiResponse), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' },
-      });
+      return jsonResponse({ ok: false, code: 'VALIDATION_ERROR' }, 400);
     }
 
-    // Honeypot check
+    const ref = parsed.data.ref ?? generateOrderReference();
+
     if (parsed.data.website && parsed.data.website.trim().length > 0) {
-      // Silently discard bot submissions
-      return new Response(JSON.stringify({ ok: true, ref: parsed.data.ref } as ApiResponse), {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' },
-      });
+      return jsonResponse({ ok: true, ref }, 200);
     }
 
-    // Remount items from catalog (never trust client-sent names/prices)
-    const products = await getActiveProducts();
+    if (hasProcessedRef(ref)) {
+      return jsonResponse({ ok: true, ref }, 200);
+    }
+
+    const [products, categories] = await Promise.all([getActiveProducts(), getCategories()]);
     const productById = new Map(products.map((product) => [product.id, product]));
 
     const resolvedItems: QuoteOrderItem[] = [];
     for (const item of parsed.data.itens) {
       const product = productById.get(item.id);
       if (!product) {
-        continue; // Skip unknown products
+        return jsonResponse({ ok: false, code: 'INVALID_ITEMS' }, 400);
       }
       resolvedItems.push({
         product: {
@@ -122,61 +130,43 @@ export async function POST(request: NextRequest): Promise<Response> {
       });
     }
 
-    // Reject if no valid items after remounting
-    if (resolvedItems.length === 0) {
-      return new Response(JSON.stringify({ ok: false, code: 'NO_VALID_ITEMS' } as ApiResponse), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' },
-      });
-    }
-
-    // Build order object for email rendering
+    const originHeader =
+      request.headers.get('origin') ?? request.headers.get('referer') ?? undefined;
     const order = {
-      ref: parsed.data.ref ?? 'ORC-ERROR',
+      ref,
       nome: parsed.data.nome,
       whatsapp: parsed.data.whatsapp,
       cidade: parsed.data.cidade,
       tipoCliente: parsed.data.tipoCliente || undefined,
-      email: parsed.data.email,
-      observacoes: parsed.data.observacoes,
+      email: parsed.data.email || undefined,
+      observacoes: parsed.data.observacoes || undefined,
       items: resolvedItems,
+      categories,
+      originUrl: originHeader,
       createdAt: new Date(),
     };
 
-    // Build emails (company + optional customer copy)
     const companyEmail = buildEmail(order);
     const customerEmail =
       parsed.data.copiaParaMim && parsed.data.email
         ? buildEmail(order, { isCustomerCopy: true })
         : null;
 
-    // Send emails (placeholder – replace with actual Resend or SMTP call)
-    // For now, log to stderr (safe from secrets in stdout)
-    if (process.env.NODE_ENV === 'development') {
-      console.error(
-        '📧 [DEV] Would send company email to:',
-        process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'undefined'
-      );
-      console.error('📧 [DEV] Subject:', companyEmail.subject);
-      if (customerEmail && parsed.data.email) {
-        console.error('📧 [DEV] Would send customer copy to:', parsed.data.email);
-      }
+    const emailResult = await sendQuoteEmails({
+      ref,
+      companyEmail,
+      customerEmail,
+      customerAddress: parsed.data.email || undefined,
+    });
+
+    if (!emailResult.ok) {
+      const status = emailResult.code === 'EMAIL_NOT_CONFIGURED' ? 503 : 502;
+      return jsonResponse({ ok: false, code: emailResult.code }, status);
     }
 
-    // Success response
-    return new Response(JSON.stringify({ ok: true, ref: parsed.data.ref } as ApiResponse), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' },
-    });
-  } catch (error) {
-    // Log error details internally (never expose to client)
-    if (process.env.NODE_ENV === 'development') {
-      console.error('❌ /api/orcamento error:', error);
-    }
-
-    return new Response(JSON.stringify({ ok: false, code: 'INTERNAL_ERROR' } as ApiResponse), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' },
-    });
+    markProcessedRef(ref);
+    return jsonResponse({ ok: true, ref }, 200);
+  } catch {
+    return jsonResponse({ ok: false, code: 'INTERNAL_ERROR' }, 500);
   }
 }
