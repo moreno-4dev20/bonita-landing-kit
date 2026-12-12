@@ -29,8 +29,8 @@
 - [x] **B13 Atualização de dados.** `pnpm products:import` (lê a planilha de preços e atualiza apenas preço e peso) e `README` de manutenção. _Aceite:_ alterar um preço na planilha reflete no JSON sem tocar textos/fotos.
 - [x] **B14 Medição.** Eventos de `docs/06` sem dados pessoais. _Aceite:_ funil visível no painel da ferramenta.
 - [x] **B15 Acessibilidade e desempenho.** Auditoria com a skill `web-quality-audit`; axe e Lighthouse CI. _Aceite:_ sem violações graves; PageSpeed (celular) ≥ 85; CLS ≤ 0,1; contraste AA.
-- [ ] **B16 Testes e2e.** Playwright (celular e desktop): navegar → adicionar → ajustar → finalizar (WhatsApp interceptado) → confirmação; e cenário de falha de e-mail. _Aceite:_ suíte verde no CI.
-- [ ] **B17 Revisão de código.** Skill `clean-code-review` em todo o `src/`; refatorações pequenas aprovadas. _Aceite:_ lista priorizada tratada.
+- [x] **B16 Testes e2e.** Playwright (celular e desktop): navegar → adicionar → ajustar → finalizar (WhatsApp interceptado) → confirmação; e cenário de falha de e-mail. _Aceite:_ suíte verde no CI.
+- [x] **B17 Revisão de código.** Skill `clean-code-review` em todo o `src/`; refatorações pequenas aprovadas. _Aceite:_ lista priorizada tratada.
 - [ ] **B18 Publicação.** Domínio e DNS (inclusive SPF/DKIM/DMARC do e-mail), deploy, variáveis de ambiente, teste real (pedido de ponta a ponta), checklist de `docs/08` sem bloqueios. _Aceite:_ pedido real chega por WhatsApp e e-mail com a mesma referência.
 - [ ] **B19 Entrega ao cliente.** Guia curto: como atualizar produtos/preços, como trocar fotos, quem renova domínio/e-mail. _Aceite:_ o Neto consegue seguir sem ajuda.
 
