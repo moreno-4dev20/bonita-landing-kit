@@ -38,8 +38,8 @@ export function createRootMetadata(): Metadata {
       images: ['/images/og-default.jpg'],
     },
     icons: {
-      icon: '/favicon.ico',
-      apple: '/apple-touch-icon.png',
+      icon: '/favicon.ico?v=2',
+      apple: '/apple-touch-icon.png?v=2',
     },
   };
 }
