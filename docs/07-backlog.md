@@ -32,7 +32,7 @@
 - [x] **B16 Testes e2e.** Playwright (celular e desktop): navegar → adicionar → ajustar → finalizar (WhatsApp interceptado) → confirmação; e cenário de falha de e-mail. _Aceite:_ suíte verde no CI.
 - [x] **B17 Revisão de código.** Skill `clean-code-review` em todo o `src/`; refatorações pequenas aprovadas. _Aceite:_ lista priorizada tratada.
 - [ ] **B18 Publicação.** Domínio e DNS (inclusive SPF/DKIM/DMARC do e-mail), deploy, variáveis de ambiente, teste real (pedido de ponta a ponta), checklist de `docs/08` sem bloqueios. _Aceite:_ pedido real chega por WhatsApp e e-mail com a mesma referência.
-- [ ] **B19 Entrega ao cliente.** Guia curto: como atualizar produtos/preços, como trocar fotos, quem renova domínio/e-mail. _Aceite:_ o Neto consegue seguir sem ajuda.
+- [x] **B19 Entrega ao cliente.** Guia curto: como atualizar produtos/preços, como trocar fotos, quem renova domínio/e-mail. _Aceite:_ o Neto consegue seguir sem ajuda.
 
 ## Ideias futuras (não construir sem aprovação)
 
