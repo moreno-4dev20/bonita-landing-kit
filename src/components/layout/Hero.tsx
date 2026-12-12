@@ -80,16 +80,61 @@ export function Hero(): JSX.Element {
             </div>
           </div>
 
-          {/* Right: Product image placeholder */}
-          <div className="hidden md:flex items-center justify-center">
-            <div className="w-full max-w-sm h-96 bg-bonita-cream-100 rounded-3xl shadow-2xl flex items-center justify-center border-4 border-bonita-white border-opacity-30">
-              <p className="text-bonita-gray-700 font-semibold text-center px-4">
-                [Espaço para imagem de produto — PNG sem fundo]
-              </p>
+          {/* Right: Product image */}
+          <div className="flex items-center justify-center">
+            <div className="relative w-full max-w-[520px]">
+              <div
+                className="animate-fade-in-up"
+                style={{
+                  animation: 'fadeInUp 0.8s ease-out forwards',
+                  animationDelay: '0.2s',
+                }}
+              >
+                <Image
+                  src="/images/bonita-hero-produtos.png"
+                  alt="Conservas Bonita: batata, cebola e jiló a vinagrete"
+                  width={520}
+                  height={347}
+                  priority
+                  style={{
+                    filter: 'drop-shadow(0 20px 30px rgba(0,0,0,.25))',
+                    width: '100%',
+                    height: 'auto',
+                    objectFit: 'contain',
+                  }}
+                  className="rounded-none"
+                />
+              </div>
             </div>
           </div>
         </div>
       </div>
+
+      <style>{`
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(12px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .animate-fade-in-up {
+            animation: none;
+            opacity: 1;
+            transform: none;
+          }
+        }
+        @media (max-width: 767px) {
+          .animate-fade-in-up {
+            max-width: 80%;
+            margin: 0 auto;
+          }
+        }
+      `}</style>
     </section>
   );
 }
