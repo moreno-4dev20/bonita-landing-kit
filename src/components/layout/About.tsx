@@ -1,4 +1,5 @@
 import { landingContent } from '@/content/landing';
+import { Reveal } from '@/components/ui/Reveal';
 
 export function About(): JSX.Element {
   return (
@@ -6,17 +7,19 @@ export function About(): JSX.Element {
       <div className="container mx-auto max-w-2xl">
         {/* Section header */}
         <div className="mb-12 text-center">
-          <h2 className="mb-4 text-3xl font-bold text-bonita-green-900 md:text-4xl">
-            {landingContent.about.title}
-          </h2>
+          <Reveal yOffset={30}>
+            <h2 className="mb-4 text-3xl font-bold text-bonita-green-900 md:text-4xl">
+              {landingContent.about.title}
+            </h2>
+          </Reveal>
         </div>
 
-        {/* Content paragraphs */}
+        {/* Content paragraphs with staggered reveal */}
         <div className="space-y-6">
           {landingContent.about.paragraphs.map((paragraph, index) => (
-            <p key={index} className="text-lg leading-relaxed text-bonita-ink">
-              {paragraph}
-            </p>
+            <Reveal key={index} delay={index * 100} yOffset={20}>
+              <p className="text-lg leading-relaxed text-bonita-ink">{paragraph}</p>
+            </Reveal>
           ))}
         </div>
 

@@ -1,0 +1,36 @@
+/* Bonita Alimentos — animation tokens (fonte da verdade).
+   Centraliza durações, easings e distâncias para fácil ajuste do "volume". */
+
+:root {
+  /* Durações (ms) */
+  --anim-micro: 200; /* micro-interações: hover, active */
+  --anim-entry: 500; /* entradas por scroll, aparecimento */
+  --anim-long: 800; /* transições de página, entradas complexas */
+
+  /* Easing - suave ease-out */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Distâncias (px) */
+  --anim-y-entry: 16; /* translateY para entradas */
+  --anim-y-float: 6; /* translateY para flutuar leve */
+  --anim-scale-hover: 1.04; /* scale para hover */
+  --anim-scale-active: 0.98; /* scale para active */
+}
+
+/* Reduced motion: desliga animações, mantém só fades instantâneos */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --anim-micro: 0;
+    --anim-entry: 0;
+    --anim-long: 0;
+    --anim-y-entry: 0;
+    --anim-y-float: 0;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
