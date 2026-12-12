@@ -5,13 +5,9 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { ProductCard } from '@/components/catalog/ProductCard';
 import { ProductDetailsContent } from '@/components/catalog/ProductDetailsContent';
-import {
-  getProductDisplayName,
-  getProductImagePublicPath,
-  getRelatedProducts,
-  getVisibleBrandLabel,
-} from '@/lib/catalog';
+import { getProductDisplayName, getRelatedProducts } from '@/lib/catalog';
 import { getActiveProducts, getBySlug, getCategory } from '@/lib/products';
+import { createProductMetadata } from '@/lib/metadata';
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -35,36 +31,16 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   }
 
   const displayName = getProductDisplayName(product);
-  const brandLabel = getVisibleBrandLabel(product.marca);
-  const imageUrl = getProductImagePublicPath(product.imagem);
-  const measurePart = product.quantidade_texto ? ` (${product.quantidade_texto})` : '';
-  const brandPart = brandLabel ? ` — ${brandLabel}` : '';
-  const description = `${displayName}${measurePart}${brandPart}. Peça seu orçamento pelo WhatsApp com a Bonita Alimentos.`;
+  const description = `${displayName}. Peça seu orçamento pelo WhatsApp com a Bonita Alimentos.`;
 
-  return {
-    title: `${displayName} — Bonita Alimentos`,
-    description,
-    alternates: {
-      canonical: `/produtos/${product.slug}`,
-    },
-    openGraph: {
-      title: `${displayName} — Bonita Alimentos`,
-      description,
-      type: 'website',
-      images: [
-        {
-          url: imageUrl,
-          alt: displayName,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${displayName} — Bonita Alimentos`,
-      description,
-      images: [imageUrl],
-    },
-  };
+  return createProductMetadata({
+    productId: product.id,
+    productName: displayName,
+    productDescription: description,
+    imageUrl: product.imagem,
+    slug: product.slug,
+    brand: product.marca,
+  });
 }
 
 export default async function ProductPage({ params }: ProductPageProps): Promise<JSX.Element> {

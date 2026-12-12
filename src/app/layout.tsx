@@ -1,9 +1,10 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Alegreya_Sans, Nunito } from 'next/font/google';
 import { QuoteDrawer } from '@/components/quote/QuoteDrawer';
 import { toQuoteCatalogProducts } from '@/features/quote/list';
 import { QuoteProvider } from '@/features/quote/QuoteProvider';
 import { getActiveProducts, getCategories } from '@/lib/products';
+import { createRootMetadata } from '@/lib/metadata';
 import '../styles/globals.css';
 
 const alegreya = Alegreya_Sans({
@@ -20,19 +21,12 @@ const nunito = Nunito({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: 'Bonita Alimentos',
-  description: 'Pimenta Bonita: amendoim crocante, conservas a vinagrete, petiscos e ovos.',
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 5,
-  },
-  robots: 'index, follow',
-  icons: {
-    icon: '/favicon.ico',
-    apple: '/apple-touch-icon.png',
-  },
+export const metadata: Metadata = createRootMetadata();
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
 };
 
 export default async function RootLayout({
