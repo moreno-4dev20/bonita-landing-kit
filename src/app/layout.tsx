@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Alegreya_Sans, Nunito } from 'next/font/google';
-import { QuoteDrawer } from '@/components/quote/QuoteDrawer';
+import { QuoteDrawerContainer } from '@/components/quote/QuoteDrawerContainer';
 import { toQuoteCatalogProducts } from '@/features/quote/list';
 import { QuoteProvider } from '@/features/quote/QuoteProvider';
 import { getActiveProducts, getCategories } from '@/lib/products';
@@ -42,7 +42,7 @@ export default async function RootLayout({
       <body>
         <QuoteProvider products={catalogProducts} categories={categories}>
           {children}
-          <QuoteDrawer />
+          <QuoteDrawerContainer />
         </QuoteProvider>
       </body>
     </html>
