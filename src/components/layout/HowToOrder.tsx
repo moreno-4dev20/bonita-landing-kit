@@ -196,10 +196,10 @@ export function HowToOrder(): JSX.Element {
                 href="https://wa.me/5571986125301"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-lg px-8 py-3 font-semibold text-white transition-all duration-200 min-h-12 hover:shadow-lg active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#c8102e] w-full sm:w-auto"
-                style={{ backgroundColor: '#c8102e' }}
-                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#a30825')}
-                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#c8102e')}
+                className="inline-flex items-center justify-center gap-2 rounded-lg px-8 py-3 font-semibold text-white transition-all duration-200 min-h-12 hover:shadow-lg active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#25d366] w-full sm:w-auto"
+                style={{ backgroundColor: '#25d366' }}
+                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#1fa855')}
+                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#25d366')}
               >
                 <MessageCircle size={20} aria-hidden="true" />
                 Pedir no WhatsApp

@@ -64,7 +64,7 @@ export async function Categories(): Promise<JSX.Element> {
           <Reveal yOffset={30} delay={300}>
             <Link
               href="/catalogo"
-              className="inline-flex min-h-tap items-center justify-center rounded-pill bg-bonita-green-700 px-8 py-3 font-semibold text-bonita-white transition-all hover:bg-bonita-green-900 hover:shadow-lg active:scale-95"
+              className="inline-flex min-h-tap items-center justify-center rounded-pill bg-bonita-green-700 px-8 py-3 font-semibold text-bonita-white transition-all hover:bg-bonita-green-900 hover:shadow-lg hover:text-bonita-white active:scale-95"
             >
               Ver catálogo completo
             </Link>
