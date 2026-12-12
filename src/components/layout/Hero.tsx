@@ -19,17 +19,15 @@ export function Hero(): JSX.Element {
             {/* Logo and brand */}
             <div className="mb-8 flex flex-col items-center md:items-start gap-4">
               <div className="flex items-center gap-4">
-                {/* SVG Logo */}
-                <div className="flex-shrink-0 bg-bonita-white rounded-xl p-3 shadow-lg">
-                  <Image
-                    src="/symbol.svg"
-                    alt="Bonita Alimentos"
-                    width={80}
-                    height={80}
-                    priority
-                    className="drop-shadow-lg"
-                  />
-                </div>
+                {/* SVG Logo - simbolo branco */}
+                <Image
+                  src="/images/simbolo-branco.svg"
+                  alt="Bonita Alimentos"
+                  width={100}
+                  height={100}
+                  priority
+                  className="drop-shadow-lg"
+                />
                 <div>
                   <h2 className="text-4xl font-bold text-bonita-white font-heading">Bonita</h2>
                   <p className="text-bonita-cream-100 text-lg">Alimentos</p>
