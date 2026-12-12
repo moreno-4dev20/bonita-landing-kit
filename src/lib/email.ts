@@ -28,7 +28,11 @@ export interface SendQuoteEmailsInput {
 
 export type SendQuoteEmailsResult =
   | { readonly ok: true; readonly mode: 'resend' | 'dev-noop'; readonly customerCopySent: boolean }
-  | { readonly ok: false; readonly code: 'EMAIL_NOT_CONFIGURED' | 'EMAIL_PROVIDER_ERROR' };
+  | {
+      readonly ok: false;
+      readonly code: 'EMAIL_NOT_CONFIGURED' | 'EMAIL_PROVIDER_ERROR';
+      readonly error?: string;
+    };
 
 export async function sendQuoteEmails({
   ref,
@@ -43,8 +47,13 @@ export async function sendQuoteEmails({
   const fromEmail = env.QUOTE_FROM_EMAIL?.trim();
 
   if (!apiKey || !toEmail || !fromEmail) {
+    console.error('[Resend] Missing configuration', {
+      hasApiKey: !!apiKey,
+      hasToEmail: !!toEmail,
+      hasFromEmail: !!fromEmail,
+    });
     if (env.NODE_ENV === 'production') {
-      return { ok: false, code: 'EMAIL_NOT_CONFIGURED' };
+      return { ok: false, code: 'EMAIL_NOT_CONFIGURED', error: 'Missing email configuration' };
     }
     return { ok: true, mode: 'dev-noop', customerCopySent: false };
   }
@@ -52,6 +61,8 @@ export async function sendQuoteEmails({
   const client = createClient(apiKey);
 
   try {
+    console.log('[Resend] Sending company email', { from: fromEmail, to: toEmail, ref });
+
     const companyResponse = await client.emails.send(
       {
         from: fromEmail,
@@ -65,12 +76,27 @@ export async function sendQuoteEmails({
     );
 
     if (companyResponse.error) {
-      return { ok: false, code: 'EMAIL_PROVIDER_ERROR' };
+      console.error('[Resend] Failed to send company email', {
+        error: companyResponse.error.message,
+        ref,
+      });
+      return { ok: false, code: 'EMAIL_PROVIDER_ERROR', error: companyResponse.error.message };
     }
+
+    console.log('[Resend] Company email sent successfully', {
+      emailId: companyResponse.data?.id,
+      ref,
+    });
 
     let customerCopySent = false;
     if (customerEmail && customerAddress) {
       try {
+        console.log('[Resend] Sending customer copy', {
+          from: fromEmail,
+          to: customerAddress,
+          ref,
+        });
+
         const customerResponse = await client.emails.send(
           {
             from: fromEmail,
@@ -81,16 +107,41 @@ export async function sendQuoteEmails({
           },
           { idempotencyKey: `quote-customer-${ref}` }
         );
-        customerCopySent = !customerResponse.error;
-      } catch {
-        // Falha ao enviar cópia ao cliente; companyEmail já foi enviado (ok).
-        // Cópia é "best effort" — não bloqueia resultado final.
+
+        if (customerResponse.error) {
+          console.error('[Resend] Failed to send customer copy', {
+            error: customerResponse.error.message,
+            ref,
+            to: customerAddress,
+          });
+          customerCopySent = false;
+        } else {
+          console.log('[Resend] Customer copy sent successfully', {
+            emailId: customerResponse.data?.id,
+            ref,
+            to: customerAddress,
+          });
+          customerCopySent = true;
+        }
+      } catch (error) {
+        console.error('[Resend] Exception sending customer copy', {
+          error: error instanceof Error ? error.message : String(error),
+          ref,
+        });
         customerCopySent = false;
       }
     }
 
     return { ok: true, mode: 'resend', customerCopySent };
-  } catch {
-    return { ok: false, code: 'EMAIL_PROVIDER_ERROR' };
+  } catch (error) {
+    console.error('[Resend] Exception during email send', {
+      error: error instanceof Error ? error.message : String(error),
+      ref,
+    });
+    return {
+      ok: false,
+      code: 'EMAIL_PROVIDER_ERROR',
+      error: error instanceof Error ? error.message : 'Unknown error',
+    };
   }
 }
