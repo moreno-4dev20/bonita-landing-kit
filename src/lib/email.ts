@@ -83,6 +83,8 @@ export async function sendQuoteEmails({
         );
         customerCopySent = !customerResponse.error;
       } catch {
+        // Falha ao enviar cópia ao cliente; companyEmail já foi enviado (ok).
+        // Cópia é "best effort" — não bloqueia resultado final.
         customerCopySent = false;
       }
     }

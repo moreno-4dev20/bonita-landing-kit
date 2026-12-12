@@ -100,6 +100,7 @@ export async function POST(request: NextRequest): Promise<Response> {
 
     const ref = parsed.data.ref ?? generateOrderReference();
 
+    // Honeypot: se foi preenchido, é bot — retorna sucesso fake para não revelar defesa
     if (parsed.data.website && parsed.data.website.trim().length > 0) {
       return jsonResponse({ ok: true, ref }, 200);
     }
